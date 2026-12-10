@@ -4,127 +4,127 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tori Sudoku · Sudoku that teaches you</title>
-<meta name="description" content="Sudoku that teaches you. Three puzzles a day, hints that show you where and why, 200 short lessons, no ads. Coming soon on Android and iPhone.">
+<meta name="description" content="Sudoku that teaches you. Hints that show where and why, three new puzzles a day, short lessons, no ads. The Android test is open now; iPhone is coming soon.">
 <link rel="canonical" href="https://torisudoku.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://torisudoku.com/">
 <meta property="og:site_name" content="Tori Sudoku">
 <meta property="og:title" content="Tori Sudoku · Sudoku that teaches you">
-<meta property="og:description" content="Three puzzles a day, hints that show you where and why, no ads. Coming soon on Android and iPhone.">
-<meta property="og:image" content="https://torisudoku.com/store/feature-en.png">
-<meta property="og:image:width" content="1024"><meta property="og:image:height" content="500">
+<meta property="og:description" content="Hints that show where and why, three new puzzles a day, no ads. The Android test is open now; iPhone is coming soon.">
+<meta property="og:image" content="https://torisudoku.com/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@torisudoku">
 <meta name="theme-color" content="#F4F3EF">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/store/icon-512.png">
-<link rel="preload" href="/fonts/onest-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="preload" href="/fonts/onest-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body>
 <header class="wrap nav">
-  <a class="brand" href="/"><img src="/img/mark.svg" alt="" width="40" height="40"><span data-t="name">Tori Sudoku</span></a>
+  <a class="brand" href="/"><img src="/img/mark.svg" alt="" width="33" height="33"><span data-t="name">Tori Sudoku</span></a>
   <nav class="navlinks" aria-label="Main">
     <a class="navlink hide-s" href="/privacy/" data-t="privacy" data-ar-href="/privacy/#ar">Privacy</a>
     <button class="langbtn" type="button" id="lang" lang="ar">العربية</button>
-    <a class="btn btn-line" href="https://tori-sudoku.pages.dev" data-t="join">Join the test</a>
   </nav>
 </header>
 
 <main>
 <section class="wrap hero">
-  <div class="hero-text">
-    <h1 class="title"><span data-t="t1">Tori</span> <span data-t="t2">Sudoku</span></h1>
-    <p class="tag" data-t="tag">Sudoku that teaches you.</p>
-    <p class="line" data-t="line">Three puzzles a day, and hints that show you why, one step at a time.</p>
-    <div class="cta">
-      <a class="btn" href="https://tori-sudoku.pages.dev" data-t="join">Join the test</a>
-      <span class="soon" data-t="soon">Coming soon on Android and iPhone.</span>
+  <div>
+    <h1 data-t="h1">Sudoku that teaches you.</h1>
+    <p class="lead" data-t="lead">Stuck? Tori shows you where to look, and why. Three new puzzles a day, short lessons, no ads.</p>
+  </div>
+  <div class="status">
+    <img class="tori" src="/img/tori-wave.svg" width="120" height="108" alt="">
+    <div class="row"><i class="sq sq-now" aria-hidden="true"></i><b data-t="andH">Android: the test is open now</b><span data-t="andP">A closed test on Google Play. Join with your Gmail.</span></div>
+    <div class="row"><i class="sq sq-soon" aria-hidden="true"></i><b data-t="iosH">iPhone: coming soon</b><span data-t="iosP">Leave your email and you'll hear first.</span></div>
+    <div class="go-row"><a class="btn" href="#join" data-t="join">Join the test</a></div>
+  </div>
+</section>
+
+<ol class="wrap points" aria-label="What Tori does" data-t-label="pointsLabel">
+  <li class="point">
+    <div><h2 data-t="p1h">Hints that teach</h2><p data-t="p1p">Tori shows where to look, then why, then the digit. You learn the move, not just the answer.</p></div>
+    <figure class="shot"><img data-shot="hint" src="/img/shot-hint-en.webp" width="480" height="1041" alt="A hint in Tori: the row, column and box are shaded and the card explains why only one digit fits" data-t-alt="p1alt"></figure>
+  </li>
+  <li class="point">
+    <div><h2 data-t="p2h">Three puzzles a day</h2><p data-t="p2p">Easy, medium and hard, new every day. Play them when you like and keep your streak going.</p></div>
+    <figure class="shot"><img data-shot="today" src="/img/shot-today-en.webp" width="480" height="1041" loading="lazy" alt="The Today screen: the easy, medium and hard puzzles of the day and the week's streak" data-t-alt="p2alt"></figure>
+  </li>
+  <li class="point">
+    <div><h2 data-t="p3h">Lessons, step by step</h2><p data-t="p3p">A Library of short puzzles that take you from your first single to X-Wing.</p></div>
+    <figure class="shot"><img data-shot="library" src="/img/shot-library-en.webp" width="480" height="1041" loading="lazy" alt="The Library: lesson squares climbing from one stage to the next" data-t-alt="p3alt"></figure>
+  </li>
+</ol>
+
+<section class="wrap join" id="join" aria-labelledby="join-h">
+  <div class="head">
+    <h2 id="join-h" data-t="joinH">Join the test</h2>
+    <p data-t="joinP">On Android, the closed test is running now: we add your Gmail and send you the link. Tori isn't on iPhone yet: leave your email and we'll write when the iPhone test opens.</p>
+  </div>
+  <div class="card" id="card">
+    <form class="form" id="form" novalidate>
+      <fieldset>
+        <legend data-t="phoneL">Your phone</legend>
+        <div class="chips" data-group="platform">
+          <button type="button" class="chip" data-v="Android" aria-pressed="false">Android<small data-t="andS">Test open now</small></button>
+          <button type="button" class="chip" data-v="iPhone" aria-pressed="false">iPhone<small data-t="iosS">Coming soon</small></button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <label class="f" for="email" data-t="emailL">Your email</label>
+        <input id="email" name="email" type="email" maxlength="120" inputmode="email" autocomplete="email" placeholder="name@gmail.com" required aria-describedby="emailH">
+        <p class="err" id="err" role="alert"></p>
+        <p class="help" id="emailH"></p>
+      </fieldset>
+      <fieldset>
+        <legend data-t="levelL">How do you play?</legend>
+        <div class="chips" data-group="level" style="--n:3">
+          <button type="button" class="chip" data-v="New" aria-pressed="false" data-t="l1">New</button>
+          <button type="button" class="chip" data-v="Casual" aria-pressed="false" data-t="l2">Casual</button>
+          <button type="button" class="chip" data-v="Expert" aria-pressed="false" data-t="l3">Expert</button>
+        </div>
+      </fieldset>
+      <div aria-hidden="true" class="sr"><label>Leave empty<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" id="go" type="submit" disabled>Join the test</button>
+      <p class="fine" data-t="fine">We only use your email for the test. No spam.</p>
+    </form>
+    <div class="done" aria-live="polite">
+      <h3 data-t="doneH">You're on the list.</h3>
+      <p class="mute" data-t="doneP">Thanks for joining. Here's what happens next.</p>
+      <ol><li id="n1"></li><li id="n2"></li><li data-t="n3">Play, and tell us what you think. That's the test.</li></ol>
+      <button class="btn btn-line" id="share" type="button" data-t="share">Copy link for a friend</button>
     </div>
   </div>
-  <img class="hero-bird" src="/img/tori-wave.png" width="720" height="729" alt="Tori the bird, waving" data-t-alt="birdAlt">
 </section>
 
 <section class="wrap demo-sec" aria-labelledby="demo-h">
-  <div class="sec-head">
-    <h2 id="demo-h" data-t="demoH">Stuck? Tori shows you where, then why.</h2>
-    <p data-t="demoP">Try a hint on a real puzzle. Every hint in Tori works this way.</p>
+  <div class="head">
+    <h2 id="demo-h" data-t="demoH">Try a hint</h2>
+    <p data-t="demoP">A real puzzle. Every hint in Tori works this way: where, why, then place it.</p>
   </div>
   <div class="demo">
-    <div class="board" id="board" dir="ltr" role="img" aria-label="A Sudoku puzzle" data-t-label="boardLabel" data-step="0">
-<span class="box"><span class="c" data-i="0">5</span><span class="c" data-i="1">3</span><span class="c" data-i="2"></span><span class="c" data-i="9">6</span><span class="c" data-i="10"></span><span class="c" data-i="11"></span><span class="c" data-i="18"></span><span class="c" data-i="19">9</span><span class="c" data-i="20">8</span></span>
-<span class="box"><span class="c" data-i="3"></span><span class="c" data-i="4">7</span><span class="c" data-i="5"></span><span class="c" data-i="12">1</span><span class="c" data-i="13">9</span><span class="c" data-i="14">5</span><span class="c" data-i="21"></span><span class="c" data-i="22"></span><span class="c" data-i="23"></span></span>
-<span class="box"><span class="c" data-i="6"></span><span class="c" data-i="7"></span><span class="c" data-i="8"></span><span class="c" data-i="15"></span><span class="c" data-i="16"></span><span class="c" data-i="17"></span><span class="c" data-i="24"></span><span class="c" data-i="25">6</span><span class="c" data-i="26"></span></span>
-<span class="box"><span class="c" data-i="27">8</span><span class="c" data-i="28"></span><span class="c" data-i="29"></span><span class="c" data-i="36">4</span><span class="c" data-i="37"></span><span class="c" data-i="38"></span><span class="c" data-i="45">7</span><span class="c" data-i="46"></span><span class="c" data-i="47"></span></span>
-<span class="box"><span class="c" data-i="30"></span><span class="c" data-i="31">6</span><span class="c" data-i="32"></span><span class="c" data-i="39">8</span><span class="c" data-i="40"></span><span class="c" data-i="41">3</span><span class="c" data-i="48"></span><span class="c" data-i="49">2</span><span class="c" data-i="50"></span></span>
-<span class="box"><span class="c" data-i="33"></span><span class="c" data-i="34"></span><span class="c" data-i="35">3</span><span class="c" data-i="42"></span><span class="c" data-i="43"></span><span class="c" data-i="44">1</span><span class="c" data-i="51"></span><span class="c" data-i="52"></span><span class="c" data-i="53">6</span></span>
-<span class="box"><span class="c" data-i="54"></span><span class="c" data-i="55">6</span><span class="c" data-i="56"></span><span class="c" data-i="63"></span><span class="c" data-i="64"></span><span class="c" data-i="65"></span><span class="c" data-i="72"></span><span class="c" data-i="73"></span><span class="c" data-i="74"></span></span>
-<span class="box"><span class="c" data-i="57"></span><span class="c" data-i="58"></span><span class="c" data-i="59"></span><span class="c" data-i="66">4</span><span class="c" data-i="67">1</span><span class="c" data-i="68">9</span><span class="c" data-i="75"></span><span class="c" data-i="76">8</span><span class="c" data-i="77"></span></span>
-<span class="box"><span class="c" data-i="60">2</span><span class="c" data-i="61">8</span><span class="c" data-i="62"></span><span class="c" data-i="69"></span><span class="c" data-i="70"></span><span class="c" data-i="71">5</span><span class="c" data-i="78"></span><span class="c" data-i="79">7</span><span class="c" data-i="80">9</span></span>
-    </div>
-    <div class="panel-col">
-      <img class="hint-bird" id="hintBird" src="/img/tori-hint.png" width="400" height="365" alt="">
-      <div class="panel">
-        <div class="seg" role="group" aria-label="Hint steps" data-t-label="stepsLabel">
-          <button type="button" data-go="1"><span data-t="seg1">Where</span></button>
-          <button type="button" data-go="2"><span data-t="seg2">Why</span></button>
-          <button type="button" data-go="3"><span data-t="seg3">Place</span></button>
-        </div>
-        <p class="tech" data-t="tech">Naked single</p>
-        <div class="say" aria-live="polite"><p id="say" data-t="s0">Stuck on this board? Ask for a hint.</p></div>
-        <button class="btn" type="button" id="next" data-t="b0">Hint</button>
+    <div class="board" id="board" role="img" aria-label="A Sudoku puzzle" data-t-label="boardLabel"></div>
+    <div class="panel">
+      <img class="tori" id="hintBird" src="/img/tori-point.svg" width="120" height="108" alt="">
+      <div class="seg" role="group" aria-label="Hint steps" data-t-label="stepsLabel">
+        <button type="button" data-go="1"><span data-t="seg1">Where</span></button>
+        <button type="button" data-go="2"><span data-t="seg2">Why</span></button>
+        <button type="button" data-go="3"><span data-t="seg3">Place</span></button>
       </div>
+      <p class="tech" data-t="tech">Naked single</p>
+      <div class="say" aria-live="polite"><p id="say">Stuck on this board? Ask for a hint.</p></div>
+      <button class="btn btn-line" type="button" id="next">Hint</button>
     </div>
   </div>
-</section>
-
-<section class="wrap feats" aria-label="What Tori does" data-t-label="featsLabel">
-  <div class="feat">
-    <h3 data-t="f1h">Hints that explain</h3>
-    <p data-t="f1p">Tori points to where, then shows why, then lets you place it.</p>
-  </div>
-  <div class="feat">
-    <h3 data-t="f2h">A path to learn</h3>
-    <p data-t="f2p">From your first single to X‑Wings, in 200 short lessons.</p>
-  </div>
-  <div class="feat">
-    <h3 data-t="f3h">Calm. No ads, ever.</h3>
-    <p data-t="f3p">Grid paper, ink and one orange square. Nothing flashes, nothing nags.</p>
-  </div>
-</section>
-
-<section class="wrap daily" aria-labelledby="daily-h">
-  <div class="daily-text">
-    <h2 id="daily-h" data-t="dH">Three puzzles a day</h2>
-    <p data-t="dP">Easy, medium and hard, new every day. Play them whenever you like.</p>
-    <ul class="levels">
-      <li><span class="sq" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b data-t="easy">Easy</b><span class="mute" data-t="easyT">About 5 min</span></li>
-      <li><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><b data-t="med">Medium</b><span class="mute" data-t="medT">About 10 min</span></li>
-      <li><span class="sq" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b data-t="hard">Hard</b><span class="mute" data-t="hardT">About 20 min</span></li>
-    </ul>
-    <p data-t="feather">Miss a day? A feather keeps your streak safe.</p>
-  </div>
-  <figure class="shot">
-    <img id="shot" src="/img/today-en.webp" data-ar-src="/img/today-ar.webp" width="705" height="1220" loading="lazy" alt="The Today screen in Tori: the easy, medium and hard puzzles of the day" data-t-alt="shotAlt">
-  </figure>
-</section>
-
-<section class="wrap closing" aria-labelledby="close-h">
-  <div>
-    <h2 id="close-h" data-t="cH">Tori opens soon on Android and iPhone.</h2>
-    <p data-t="cP">Join the test to play it before everyone else.</p>
-    <p><a class="btn" href="https://tori-sudoku.pages.dev" data-t="join">Join the test</a></p>
-    <p class="mute" data-t="stores">Google Play and App Store links arrive here the day Tori opens.</p>
-  </div>
-  <img class="close-bird" src="/img/tori-sit.png" width="400" height="402" loading="lazy" alt="">
 </section>
 </main>
 
 <footer class="wrap"><div class="foot">
-  <div>
-    <a class="brand" href="/"><img src="/img/mark.svg" alt="" width="40" height="40"><span data-t="name">Tori Sudoku</span></a>
-  </div>
+  <div><a class="brand" href="/"><img src="/img/mark.svg" alt="" width="33" height="33"><span data-t="name">Tori Sudoku</span></a></div>
   <div>
     <h4 data-t="follow">Follow Tori</h4>
     <p><a href="https://x.com/torisudoku">X</a><br><a href="https://www.instagram.com/torisudoku/">Instagram</a></p>
@@ -142,38 +142,124 @@
 
 <script>
 (function(){
+var EN={
+s0:"Stuck on this board? Ask for a hint.",b0:"Hint",
+s1:"Look at this cell: only one number fits.",b1:"Why?",
+s2:"Its row, column and box already hold 1, 2, 3, 4, 6, 7, 8 and 9. Only 5 is left.",b2:"Show me",
+s3:"5 goes here. Next time you'll spot it yourself.",b3:"Start again",
+hA:"Use the Gmail signed in to Google Play on your phone. The test only works with that one.",
+hI:"Use the email you check most. We'll write when the iPhone test opens.",
+h0:"Pick your phone first, so we send the right invite.",
+goA:"Join the test",goI:"Tell me first",sending:"Sending…",
+nA1:"We add this Gmail to the testers list and email you the link.",
+nA2:"Open the link on your Android phone and join from Google Play, with the same Gmail.",
+nI1:"Tori isn't on iPhone yet. We'll email you as soon as the iPhone test opens.",
+nI2:"The invite comes through TestFlight, Apple's app for testing.",
+copied:"Link copied",bad:"That email doesn't look right.",fail:"Couldn't send. Check your connection and try again.",
+title:"Tori Sudoku · Sudoku that teaches you"
+};
 var AR={
-name:"توري سودوكو",privacy:"الخصوصية",join:"انضم للتجربة",t1:"توري",t2:"سودوكو",
-tag:"سودوكو يعلّمك.",line:"ثلاثة ألغاز كل يوم، وتلميحات توريك ليش، خطوة خطوة.",
-soon:"قريب على أندرويد وآيفون.",birdAlt:"توري الطير يسلّم",
-demoH:"علقت؟ توري يوريك وين، وبعدين ليش.",demoP:"جرّب تلميح على لغز حقيقي. كل تلميحات توري تمشي كذا.",
+name:"توري سودوكو",privacy:"الخصوصية",join:"انضم للتجربة",
+h1:"سودوكو يعلّمك.",lead:"علقت؟ توري يوريك وين تطالع، وليش. ثلاث ألغاز جديدة كل يوم، ودروس قصيرة، وبدون إعلانات.",
+andH:"أندرويد: التجربة مفتوحة الحين",andP:"تجربة مغلقة على Google Play. انضم بإيميل Gmail حقك.",
+iosH:"آيفون: قريب",iosP:"اترك إيميلك وتكون أول من يدري.",
+pointsLabel:"وش يسوي توري",
+p1h:"تلميحات تعلّمك",p1p:"توري يوريك وين تطالع، وبعدين ليش، وبعدين الرقم. تتعلّم الحركة، مو بس الحل.",
+p1alt:"تلميح في توري: الصف والعمود والمربع مظلّلة، والبطاقة تشرح ليش ما يركب إلا رقم واحد",
+p2h:"ثلاث ألغاز كل يوم",p2p:"سهل ومتوسط وصعب، جديدة كل يوم. العبها على راحتك وحافظ على سلسلتك.",
+p2alt:"شاشة «اليوم»: لغز اليوم السهل والمتوسط والصعب، وسلسلة الأسبوع",
+p3h:"دروس خطوة خطوة",p3p:"مكتبة ألغاز قصيرة تاخذك من أول رقم وحيد إلى جناح X.",
+p3alt:"المكتبة: مربعات الدروس تطلع من مرحلة للي بعدها",
+joinH:"انضم للتجربة",joinP:"على أندرويد، التجربة المغلقة شغّالة الحين: نضيف إيميل Gmail حقك ونرسل لك الرابط. توري لسا مو على آيفون: اترك إيميلك ونكتب لك أول ما تفتح تجربة الآيفون.",
+phoneL:"جوالك",andS:"التجربة مفتوحة",iosS:"قريب",emailL:"إيميلك",levelL:"كيف تلعب؟",l1:"جديد عليها",l2:"ألعب أحياناً",l3:"خبير",
+fine:"نستخدم إيميلك للتجربة بس. بدون رسائل مزعجة.",
+doneH:"أنت معنا في القائمة.",doneP:"شكراً إنك سجّلت. هذا اللي يصير بعدين.",n3:"العب، وقول لنا رأيك. هذي هي التجربة.",share:"انسخ الرابط لصديق",
+hA:"اكتب إيميل Gmail اللي مسجّل فيه Google Play على جوالك. التجربة تشتغل معه بس.",
+hI:"اكتب الإيميل اللي تشيّك عليه دايم. نكتب لك أول ما تفتح تجربة الآيفون.",
+h0:"اختر جوالك أول، عشان نرسل لك الدعوة الصح.",
+goA:"سجّلني في التجربة",goI:"علّمني أول ما يجهز",sending:"جاري الإرسال…",
+nA1:"نضيف هالإيميل لقائمة المجرّبين ونرسل لك الرابط.",
+nA2:"افتح الرابط من جوالك الأندرويد وانضم من Google Play، بنفس إيميل Gmail.",
+nI1:"توري لسا مو على آيفون. نرسل لك إيميل أول ما تفتح تجربة الآيفون.",
+nI2:"الدعوة توصلك عن طريق TestFlight، تطبيق آبل للتجارب.",
+copied:"تم نسخ الرابط",bad:"الإيميل هذا شكله مو صحيح.",fail:"ما قدرنا نرسل. تأكد من النت وجرّب مرة ثانية.",
+demoH:"جرّب تلميح",demoP:"لغز حقيقي. كل تلميحات توري تمشي كذا: وين، وليش، وبعدين حطّه.",
 boardLabel:"لغز سودوكو",stepsLabel:"خطوات التلميح",seg1:"وين",seg2:"ليش",seg3:"حطّه",tech:"رقم وحيد",
 s0:"علقت في هاللوحة؟ اطلب تلميح.",b0:"تلميح",
 s1:"شوف هذي الخانة: ما يركب فيها إلا رقم واحد.",b1:"ليش؟",
-s2:"صفّها وعمودها ومربعها فيها 1 و2 و3 و4 و6 و7 و8 و9. ما بقى إلا 5.",b2:"وريني",
+s2:"صفّها وعمودها ومربعها فيها 1 و2 و3 و4 و6 و7 و8 و9. ما بقى إلا 5.",b2:"ورّني",
 s3:"هنا 5. والمرة الجاية بتلقاها بنفسك.",b3:"من جديد",
-featsLabel:"وش يسوي توري",
-f1h:"تلميحات تشرح",f1p:"توري يوريك وين، وبعدين ليش، وبعدين تحطها بنفسك.",
-f2h:"طريق تتعلّم فيه",f2p:"من أول رقم وحيد إلى جناح X، في 200 درس قصير.",
-f3h:"هادي. بدون إعلانات، أبد.",f3p:"ورق مربعات وحبر ومربع برتقالي واحد. ما فيه شي يومض ولا يزعجك.",
-dH:"3 ألغاز كل يوم",dP:"سهل ومتوسط وصعب، جديدة كل يوم. العبها على راحتك.",
-easy:"سهل",easyT:"تقريباً 5 دقايق",med:"متوسط",medT:"تقريباً 10 دقايق",hard:"صعب",hardT:"تقريباً 20 دقيقة",
-feather:"فوّت يوم؟ الريشة تحفظ سلسلتك.",shotAlt:"شاشة «اليوم» في توري: لغز اليوم السهل والمتوسط والصعب",
-cH:"توري يفتح قريب على أندرويد وآيفون.",cP:"انضم للتجربة والعبه قبل الكل.",
-stores:"روابط Google Play وApp Store توصل هنا يوم يفتح توري.",
-follow:"تابع توري",contact:"راسلنا",legal:"بياناتك",delete:"حذف حسابك",copy:"© 2026 توري سودوكو"
+follow:"تابع توري",contact:"راسلنا",legal:"بياناتك",delete:"حذف حسابك",copy:"© 2026 توري سودوكو",
+title:"توري سودوكو · سودوكو يعلّمك"
 };
-var EN={s1:"Look at this cell: only one number fits.",b1:"Why?",
-s2:"Its row, column and box already hold 1, 2, 3, 4, 6, 7, 8 and 9. Only 5 is left.",b2:"Show me",
-s3:"5 goes here. Next time you’ll spot it yourself.",b3:"Start again"};
-var doc=document.documentElement,lang="en",step=0;
+var doc=document.documentElement,lang="en";
+function $(s){return document.querySelector(s)}
 function q(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
 q("[data-t]").forEach(function(e){EN[e.getAttribute("data-t")]=e.textContent});
 q("[data-t-alt]").forEach(function(e){EN[e.getAttribute("data-t-alt")]=e.alt});
 q("[data-t-label]").forEach(function(e){EN[e.getAttribute("data-t-label")]=e.getAttribute("aria-label")});
 q("[data-ar-href]").forEach(function(e){e.setAttribute("data-en-href",e.getAttribute("href"))});
-var shot=document.getElementById("shot");shot.setAttribute("data-en-src",shot.getAttribute("src"));
-function T(k){return (lang==="ar"?AR:EN)[k]}
+function T(k){var d=lang==="ar"?AR:EN;return d[k]!=null?d[k]:EN[k]}
+
+/* sign-up: the same Google Form as tori-sudoku.pages.dev (same fields, honeypot and time trap) */
+var ENDPOINT="https://docs.google.com/forms/d/e/1FAIpQLSfVme5TTbl5AvpqnJWvOWHtUx6GDbZnouD0cn_6RigHOz-bzQ/formResponse";
+var F={email:"entry.1075127744",platform:"entry.1563754981",level:"entry.1605892341"};
+var t0=Date.now(),level="",busy=false;
+var platform=/iPhone|iPad|iPod/.test(navigator.userAgent)?"iPhone":/Android/.test(navigator.userAgent)?"Android":"";
+var email=$("#email"),go=$("#go"),err=$("#err");
+function ready(){go.disabled=busy||!(platform&&level&&email.value.trim())}
+function formText(){
+  $("#emailH").textContent=T(platform==="Android"?"hA":platform==="iPhone"?"hI":"h0");
+  if(!busy)go.textContent=T(platform==="iPhone"?"goI":"goA");
+  $("#n1").textContent=T(platform==="iPhone"?"nI1":"nA1");
+  $("#n2").textContent=T(platform==="iPhone"?"nI2":"nA2");
+  ready();
+}
+function chips(group,set){
+  var all=q('[data-group="'+group+'"] .chip');
+  function mark(v){all.forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-v")===v))})}
+  all.forEach(function(b){b.addEventListener("click",function(){mark(b.getAttribute("data-v"));set(b.getAttribute("data-v"))})});
+  return mark;
+}
+var markP=chips("platform",function(v){platform=v;err.textContent="";formText()});
+chips("level",function(v){level=v;ready()});
+if(platform)markP(platform);
+email.addEventListener("input",function(){err.textContent="";email.removeAttribute("aria-invalid");ready()});
+$("#form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=email.value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.textContent=T("bad");email.setAttribute("aria-invalid","true");email.focus();return}
+  if(!platform||!level)return;
+  if($("#hp").value||Date.now()-t0<2500){$("#card").classList.add("sent");return}
+  busy=true;go.textContent=T("sending");ready();
+  var body=new URLSearchParams();body.set(F.email,v);body.set(F.platform,platform);body.set(F.level,level);
+  fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body}).then(function(){$("#card").classList.add("sent")},function(){err.textContent=T("fail")})
+  .then(function(){busy=false;formText()});
+});
+$("#share").addEventListener("click",function(){
+  var b=this,url="https://torisudoku.com/";
+  try{navigator.clipboard.writeText(url).then(function(){b.textContent=T("copied")},function(){b.textContent=url})}catch(e){b.textContent=url}
+});
+
+/* hint demo: a real puzzle, target row 5 column 5, answer 5 (naked single). The board never mirrors. */
+var G="530070000600195000098000060800060003400803001700020006060000280000419005000080079";
+var board=$("#board"),cells=[];
+for(var i=0;i<81;i++){var c=document.createElement("span");c.className="c";c.textContent=G[i]==="0"?"":G[i];board.appendChild(c);cells.push(c)}
+var unit=[];for(var k=0;k<9;k++){unit.push(36+k,k*9+4)}
+for(var r=3;r<6;r++)for(var cc=3;cc<6;cc++)unit.push(r*9+cc);
+var step=0,say=$("#say"),next=$("#next"),bird=$("#hintBird");
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function render(anim){
+  unit.forEach(function(i){cells[i].classList.toggle("shade",step===2&&i!==40)});
+  var t=cells[40];t.classList.toggle("mark",step>=1);t.classList.toggle("placed",step===3);t.textContent=step===3?"5":"";
+  say.textContent=T("s"+step);next.textContent=T("b"+step);
+  bird.src=step===3?"/img/tori-happy.svg":"/img/tori-point.svg";
+  q(".seg button").forEach(function(b){b.setAttribute("aria-pressed",+b.getAttribute("data-go")===step?"true":"false")});
+  if(anim&&!reduce&&say.animate){say.animate([{opacity:0,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:200,easing:"cubic-bezier(.2,0,0,1)"})}
+}
+next.addEventListener("click",function(){step=step===3?0:step+1;render(true)});
+q(".seg button").forEach(function(b){b.addEventListener("click",function(){step=+b.getAttribute("data-go");render(true)})});
+
 function setLang(l,save){
   lang=l==="ar"?"ar":"en";var ar=lang==="ar";
   doc.lang=lang;doc.dir=ar?"rtl":"ltr";
@@ -181,37 +267,18 @@ function setLang(l,save){
   q("[data-t-alt]").forEach(function(e){e.alt=T(e.getAttribute("data-t-alt"))});
   q("[data-t-label]").forEach(function(e){e.setAttribute("aria-label",T(e.getAttribute("data-t-label")))});
   q("[data-ar-href]").forEach(function(e){e.href=e.getAttribute(ar?"data-ar-href":"data-en-href")});
-  shot.src=shot.getAttribute(ar?"data-ar-src":"data-en-src");
-  var b=document.getElementById("lang");b.textContent=ar?"English":"العربية";b.lang=ar?"en":"ar";
-  document.title=ar?"توري سودوكو · سودوكو يعلّمك":"Tori Sudoku · Sudoku that teaches you";
-  render(false);
+  q("[data-shot]").forEach(function(e){e.src="/img/shot-"+e.getAttribute("data-shot")+"-"+lang+".webp"});
+  var b=$("#lang");b.textContent=ar?"English":"العربية";b.lang=ar?"en":"ar";
+  document.title=T("title");
+  formText();render(false);
   if(save){try{localStorage.setItem("tori-lang",lang)}catch(e){}}
 }
-/* hint demo: target cell 40 (row 5, column 5), answer 5 */
-var board=document.getElementById("board"),say=document.getElementById("say"),next=document.getElementById("next"),bird=document.getElementById("hintBird");
-var cells={};q("#board .c").forEach(function(c){cells[c.getAttribute("data-i")]=c});
-var unit=[];for(var k=0;k<9;k++){unit.push(36+k,k*9+4)}
-for(var r=3;r<6;r++)for(var c=3;c<6;c++)unit.push(r*9+c);
-var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-function render(anim,dir){
-  board.setAttribute("data-step",step);
-  unit.forEach(function(i){cells[i].classList.toggle("shade",step===2)});
-  var t=cells[40];t.classList.toggle("mark",step>=1);t.classList.toggle("placed",step===3);t.textContent=step===3?"5":"";
-  say.textContent=T("s"+step);say.setAttribute("data-t","s"+step);
-  next.textContent=T("b"+step);next.setAttribute("data-t","b"+step);
-  bird.src=step===3?"/img/tori-yay.png":"/img/tori-hint.png";
-  q(".seg button").forEach(function(b){var g=+b.getAttribute("data-go");b.setAttribute("aria-pressed",g===step?"true":"false")});
-  if(anim&&!reduce){var s=(lang==="ar"?-1:1)*(dir||1);say.animate([{transform:"translateX("+(12*s)+"px)",opacity:0},{transform:"none",opacity:1}],{duration:200,easing:"cubic-bezier(.2,.8,.2,1)"})}
-}
-function go(n){var d=n>=step?1:-1;step=n;render(true,d)}
-next.addEventListener("click",function(){go(step===3?0:step+1)});
-q(".seg button").forEach(function(b){b.addEventListener("click",function(){go(+b.getAttribute("data-go"))})});
-document.getElementById("lang").addEventListener("click",function(){setLang(lang==="ar"?"en":"ar",true)});
+$("#lang").addEventListener("click",function(){setLang(lang==="ar"?"en":"ar",true)});
 var pick=null;
 try{var m=location.search.match(/[?&]lang=(ar|en)/);if(m)pick=m[1]}catch(e){}
 if(!pick){try{pick=localStorage.getItem("tori-lang")}catch(e){}}
 if(!pick){var ls=navigator.languages||[navigator.language||"en"];pick=/^ar/i.test(ls[0]||"")?"ar":"en"}
-if(pick==="ar")setLang("ar",false);else render(false);
+setLang(pick,false);
 })();
 </script>
 </body>
