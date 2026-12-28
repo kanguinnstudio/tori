@@ -30,13 +30,12 @@ for src, out, uni in (('onest_400.ttf', 'onest-400', LAT), ('onest_600.ttf', 'on
     subprocess.run(['pyftsubset', f'{FONT}/{src}', f'--unicodes={uni}', '--flavor=woff2', '--layout-features=*',
                     f'--output-file={SITE}/fonts/{out}.woff2'], check=True)
 
-# app screenshots, 0.9.7 (build 450172732, branch app-builds of kanguinnstudio/sudoku-app), EN + AR
+# app screenshots: a checkout of the app's screenshots branch (app-builds-wip-099), 0.9.14 build 347. EN + AR; the tablet is dark
 from PIL import Image  # noqa: E402
-SHOTS = {'hint': '04-hint-2', 'today': '01-today', 'library': '07b-climb'}
-for key, f in SHOTS.items():
+S = (sys.argv[2] if len(sys.argv) > 2 else '/home/claude/b0914') + '/shots/'
+for key, f in {'hero': '17g-wing-lines', 'today': '01-today', 'hint': '04-hint-2', 'library': '07b-climb', 'streak': '16b-streak-long'}.items():
     for lang, d in (('en', 'phone'), ('ar', 'phone-ar')):
-        png = subprocess.run(['git', '-C', APP, 'show', f'origin/app-builds:shots/{d}/{f}.png'], check=True, capture_output=True).stdout
-        im = Image.open(io.BytesIO(png)).convert('RGB')
-        im = im.resize((480, round(im.height * 480 / im.width)), Image.LANCZOS)
-        im.save(f'{IMG}/shot-{key}-{lang}.webp', quality=86, method=6)
+        Image.open(f'{S}{d}/{f}.png').convert('RGB').resize((620, 1344), Image.LANCZOS).save(f'{IMG}/shot-{key}-{lang}.webp', quality=84, method=6)
+for lang, f in (('en', 'tablet-land/04-hint-2'), ('ar', 'adaptive/tab-s9-land-dark-ar/04-hint-2')):
+    im = Image.open(S + f + '.png').convert('RGB'); im.resize((1400, round(1400 * im.height / im.width)), Image.LANCZOS).save(f'{IMG}/tablet-{lang}.webp', quality=84, method=6)
 print('ok')
