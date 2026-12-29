@@ -77,7 +77,7 @@ const base = h => { const r = h.getBoundingClientRect(); return { x: r.left, y: 
 function fit() { const s = T.host.offsetHeight || 80; if (s === T.size && nodes.svg.style.width) return; T.size = s; const k = s / 34, y = nodes.svg.style; y.width = 60 * k + 'px'; y.height = 54 * k + 'px'; y.left = -32 * k + 'px'; y.top = -50 * k + 'px'; }
 
 /* A hop may not cross a headline. If its arc would, he leaves by the side of the stage and comes back in from it. */
-const HEADS = '.say h1,.cap.is h2,.cap.is h3,.lh h2,.sh h2,.tile h3,.ad h3,.end h2'; let ranges = null;
+const HEADS = '.say h1,.cap.is h2,.cap.is h3,.lh h2,.sh h2,.tile h3,.naps h3,.end h2'; let ranges = null;
 function heads() { ranges = document.createRange(); const out = []; for (const h of $$(HEADS)) { const b = h.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) continue; ranges.selectNodeContents(h); for (const r of ranges.getClientRects()) out.push(r); } return out; }
 function crosses(ax, ay, bx, by, h, s, H) { for (let i = 0; i <= 24; i++) { const u = i / 24, x = lerp(ax, bx, u), y = lerp(ay, by, u) - 4 * h * u * (1 - u); for (const r of H) if (x + s * .72 > r.left && x - s * .72 < r.right && y > r.top && y - s * 1.02 < r.bottom) return true; } return false; }
 const clearOf = () => { const g = document.createRange(); g.selectNodeContents($('.lh h2')); return innerWidth > 820 || innerWidth > innerHeight ? g.getClientRects() : []; };
@@ -332,9 +332,9 @@ function plan() {
     C(docY('ps1') - vh * .8, 'ps1', { side: true, pose: 'happy', face: 'out' }),
     ...(wide ? [C(docY('ps1') - vh * .5, 'ps2', { side: true, pose: 'look', face: 'in' })] : []),
     C(docY('ps3') - vh * .62, 'ps3', { side: true, tone: wide ? 'lit' : 'ink', pose: 'point', face: 'out' }),
-    C(docY('pad') - vh * .72, 'pad', { side: true, pose: 'sleep', face: 'l' }),
+    C(docY('pnap') - vh * .72, 'pnap', { side: true, pose: 'sleep', face: 'l' }),
     C(Math.min(docY('pe') - vh * .8, root.scrollHeight - vh - 40), 'pe', { pose: 'cheer', face: 'l', hit: () => { const f = $('.frame'); f.classList.remove('dip'); void f.offsetWidth; f.classList.add('dip'); flap(4); } })
-  ];
+  ].filter(c => c.host && c.host.getClientRects().length + (c.host.parentElement && c.host.parentElement.getClientRects().length)); // a place someone's browser hides is no place for him
 }
 function direct(y) {
   let c = cues[0]; for (const k of cues) if (k.y <= y) c = k;

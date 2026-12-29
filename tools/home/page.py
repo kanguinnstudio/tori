@@ -105,7 +105,7 @@ def tablet():
         return o+'</g>'
     return f'<svg class="tab" viewBox="-14 -14 668 428" aria-hidden="true"><rect class="tf" x="-12" y="-12" width="664" height="424" rx="20"/>{side("lite",0)}{side("dark",0)}<rect class="tw" x="-4" y="0" width="8" height="400"/></svg>'
 
-V='13'
+V='14'
 def header(L,u,top='#top',other=None):
     other=other or L['other']
     return f'''<header class="nav">
@@ -216,7 +216,7 @@ def page(L):
 <article class="tile exp"><div class="tx"><h3>{L['f3'][0]}</h3><p>{L['f3'][1]}</p></div><div class="paint" dir="ltr">{paint}</div></article>
 <article class="tile wid">{perch('ps3')}<div class="tx"><h3>{L['f4'][0]}</h3><p>{L['f4'][1]}</p></div><img class="wimg" src="/img/widget-{L['lang']}.webp" width="752" height="760" loading="lazy" alt="{L['f4'][2]}"></article>
 </div>
-<div class="adrow"><div class="ad">{perch('pad')}{still('sleepy','s-ad')}<h3>{L['ad_h']}</h3><p>{L['ad_p']}</p></div></div>
+<div class="naprow"><div class="naps">{perch('pnap')}{still('sleepy','s-nap')}<h3>{L['ad_h']}</h3><p>{L['ad_p']}</p></div></div>
 </section>
 
 <section class="end" id="get">
