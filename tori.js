@@ -234,6 +234,7 @@ if (!live) return;
 /* ---------- scenes ---------- */
 build();
 new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); setTimeout(() => { if (oneArt.getAttribute('aria-pressed') !== 'true') oneArt.click(); }, 1600); } }), { threshold: .75 }).observe(oneArt);
+{ const l = $('.lapw'); new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); l.classList.add('run'); } }), { threshold: .6 }).observe(l); }
 new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); setTimeout(() => { luxArt.dataset.v = 2; setTimeout(() => { if (luxArt.dataset.v === '2') delete luxArt.dataset.v; }, 1500); }, 600); } }), { threshold: .8 }).observe(luxArt);
 const flag = (n, c, v) => { if (n.classList.contains(c) !== !!v) n.classList.toggle(c, !!v); };
 function caps(sec) { const L = $$('.cap', sec); let was = -1; return i => { if (i === was) return; was = i; L.forEach((c, k) => { flag(c, 'is', k === i); flag(c, 'was', k < i); }); }; }

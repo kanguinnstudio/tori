@@ -78,7 +78,7 @@ def lang(l):
      d_h=seq('day.{}_title',5),d_p=seq('day.{}_text',5),d_p2=t('day.5_text2'),lv=[t('day.'+k) for k in ('easy','medium','hard')],days=t('day.streak'),wk=[t('week.'+k) for k in ('sun','mon','tue','wed','thu','fri','sat')],
      l_h=t('library.title'),l_p=t('library.text'),st=[(t('library.'+k),t(f'library.{k}_text')) for k in steps],s_h=t('more.title'),
      **{f:tuple(t(f'more.{k}_{x}') for x in ('title','text','label')) for f,k in (('f1','one_hand'),('f2','light_dark'),('f3','expert'),('f4','widget'))},
-     m_a=t('more.normal'),m_b=t('more.onehand'),appname=t('home.app'),ap=t('store.apple'),ap2=t('store.soon'),ad_h=t('ad.title'),ad_p=t('ad.text'),e_h=t('end.title'),e_p=t('end.devices'),e_q=t('end.account'),
+     pb=t('play.button'),pt=t('play.title'),pp=t('play.text'),pu='/play/ar/' if ar else '/play/',m_a=t('more.normal'),m_b=t('more.onehand'),appname=t('home.app'),ap=t('store.apple'),ap2=t('store.soon'),ad_h=t('ad.title'),ad_p=t('ad.text'),e_h=t('end.title'),e_p=t('end.devices'),e_q=t('end.account'),
      foot=dict(follow=t('footer.follow'),write=t('footer.write'),data=t('footer.data'),priv=t('footer.privacy'),dele=t('footer.delete')))
 EN,AR=lang('en'),lang('ar')
 
@@ -113,12 +113,24 @@ def tablet():
         return o+'</g>'
     return f'<svg class="tab" viewBox="-14 -14 668 428" aria-hidden="true"><rect class="tf" x="-12" y="-12" width="664" height="424" rx="20"/>{side("lite",0)}{side("dark",0)}<rect class="tw" x="-4" y="0" width="8" height="400"/></svg>'
 
-V='16'
+WEB=[(39,'4'),(13,'5'),(57,'8')] # the cells the drawn keyboard fills, in order: empty in START, right in SOLVED
+def laptop():
+    assert all(START[i]=='.' and SOLVED[i]==d for i,d in WEB)
+    W={i:n for n,(i,d) in enumerate(WEB)}; K={d:n for n,(i,d) in enumerate(WEB)}
+    o='<svg class="lap" viewBox="0 0 760 474" aria-hidden="true"><path class="lb" d="M10 390H750V398A16 16 0 0 1 734 414H26A16 16 0 0 1 10 398Z"/><rect class="lf" x="70" y="4" width="620" height="388" rx="20"/><g class="lite" transform="translate(84 18)"><rect class="tb" width="592" height="374" rx="8"/>'
+    o+='<g transform="translate(24 22) scale(.3667)"><rect class="tc nof" width="900" height="900"/>'+''.join(f'<rect class="lc" style="--n:{n}" x="{i%9*100}" y="{i//9*100}" width="100" height="100"/>' for i,n in W.items())+lines()
+    for i in range(81):
+        if START[i]!='.' or i in W: o+=f'<text class="{"tg" if START[i]!="." else "ln"}"{f' style="--n:{W[i]}"' if i in W else ""} x="{i%9*100+50}" y="{i//9*100+72}">{SOLVED[i]}</text>'
+    o+='<rect class="tfr" width="900" height="900"/></g><g transform="translate(378 160)"><rect class="tc nof" width="190" height="192"/><path class="tl" d="M63.3 0V192M126.6 0V192M0 64H190M0 128H190"/>'+''.join(f'<text class="tk" x="{32+n%3*63.3}" y="{43+n//3*64}">{n+1}</text>' for n in range(9))+'<rect class="tfr tfp" width="190" height="192"/></g>'
+    o+='<rect class="to" x="378" y="22" width="190" height="114"/><path class="tm" d="M398 54H530M398 79H546M398 104H490"/></g>'
+    return o+''.join(f'<g class="kc{" kp" if str(d) in K else ""}"{f' style="--n:{K[str(d)]}"' if str(d) in K else ""}><rect x="{113+(d-1)*60}" y="428" width="50" height="42" rx="7"/><text x="{138+(d-1)*60}" y="457">{d}</text></g>' for d in range(1,10))+'</svg>'
+
+V='17'
 def header(L,u,top='#top',other=None):
     other=other or L['other']
     return f'''<header class="nav">
 <a class="logo" href="{top}" aria-label="{L['home']}"><img src="/img/mark.svg" width="40" height="40" alt=""><span>{L['name']}</span></a>
-<nav><a class="lang" href="{other}" lang="{L['otherlang']}" hreflang="{L['otherlang']}">{L['othername']}</a><!-- the Play button goes here when the web game opens --><a class="get" href="{u}">{L['get']}</a></nav>
+<nav><a class="lang" href="{other}" lang="{L['otherlang']}" hreflang="{L['otherlang']}">{L['othername']}</a><a class="get" href="{L['pu']}">{L['pb']}</a></nav>
 </header>'''
 def footer(L):
     F=L['foot']
@@ -186,7 +198,7 @@ def page(L):
 <main id="main">
 
 <section class="hero" id="top">
-<div class="say"><h1>{L['h1']}</h1><p>{L['lead']}</p><div class="dl">{b1}<span class="apple"><small>{L['ap2']}</small><b dir="ltr">{L['ap']}</b></span></div></div>
+<div class="say"><h1>{L['h1']}</h1><p>{L['lead']}</p><a class="go" href="{L['pu']}">{L['pb']}</a><div class="dl">{b1}<span class="apple"><small>{L['ap2']}</small><b dir="ltr">{L['ap']}</b></span></div></div>
 <div class="set">
 <div class="game" data-msgs="{L['msgs']}">
 {still('stand','s-hero')}
@@ -221,6 +233,7 @@ def page(L):
 <section class="small" id="more">
 <div class="sh"><h2>{L['s_h']}</h2></div>
 <div class="tiles">
+<article class="tile web">{perch('ps0')}<div class="tx"><h3>{L['pt']}</h3><p>{L['pp']}</p><a class="go" href="{L['pu']}">{L['pb']}</a></div><div class="lapw">{laptop()}</div></article>
 <article class="tile one">{perch('ps1')}<div class="tx"><h3>{L['f1'][0]}</h3><p>{L['f1'][1]}</p></div><button type="button" class="art" aria-label="{L['f1'][2]}" aria-pressed="false">{phone()}<span class="modes" aria-hidden="true"><b>{L['m_a']}</b><b>{L['m_b']}</b></span></button></article>
 <article class="tile lux">{perch('ps2')}<div class="tx"><h3>{L['f2'][0]}</h3><p>{L['f2'][1]}</p></div><button type="button" class="art" aria-label="{L['f2'][2]}" aria-pressed="false">{tablet()}</button></article>
 <article class="tile exp"><div class="tx"><h3>{L['f3'][0]}</h3><p>{L['f3'][1]}</p></div><div class="paint" dir="ltr">{paint}</div></article>
@@ -231,7 +244,7 @@ def page(L):
 
 <section class="end" id="get">
 <h2>{L['e_h']}</h2>
-<div class="land">{perch('pe')}{still('cheer','s-end')}<div class="frame">{b2}<span class="apple"><small>{L['ap2']}</small><b dir="ltr">{L['ap']}</b></span></div></div>
+<div class="land">{perch('pe')}{still('cheer','s-end')}<div class="frame"><a class="go" href="{L['pu']}">{L['pb']}</a>{b2}<span class="apple"><small>{L['ap2']}</small><b dir="ltr">{L['ap']}</b></span></div></div>
 <div class="floor"><p>{L['e_p']}</p><p>{L['e_q']}</p></div>
 </section>
 </main>

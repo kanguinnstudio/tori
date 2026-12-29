@@ -562,5 +562,20 @@
  "day.5_text2": {
   "en": "A wing covered the day. Your streak is safe.",
   "ar": "الجناح غطّى اليوم تلقائياً. سلسلتك مستمرة."
+ },
+ "play.button": {
+  "en": "Play on web",
+  "ar": "العب بالمتصفح",
+  "where": "R2-09: header, first screen, web panel, end"
+ },
+ "play.title": {
+  "en": "Play on your computer.",
+  "ar": "العب من الكمبيوتر",
+  "where": "R2-10"
+ },
+ "play.text": {
+  "en": "No account needed. Your progress is saved on this device.",
+  "ar": "ما تحتاج حساب. تقدّمك ينحفظ على نفس الجهاز.",
+  "where": "R2-10"
  }
 }
