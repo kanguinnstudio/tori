@@ -78,7 +78,8 @@ function fit() { const s = T.host.offsetHeight || 80; if (s === T.size && nodes.
 
 /* A hop may not cross a headline. If its arc would, he leaves by the side of the stage and comes back in from it. */
 const HEADS = '.say h1,.cap.is h2,.cap.is h3,.lh h2,.sh h2,.tile h3,.naps h3,.end h2'; let ranges = null;
-function heads() { ranges = document.createRange(); const out = []; for (const h of $$(HEADS)) { const b = h.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) continue; ranges.selectNodeContents(h); for (const r of ranges.getClientRects()) out.push(r); } return out; }
+function heads() { ranges = document.createRange(); const out = []; for (const h of $$(HEADS)) { const b = h.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) continue; ranges.selectNodeContents(h); for (const r of ranges.getClientRects()) out.push(r); }
+  for (const e of $$('.go,.badge,.art')) { const r = e.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) out.push(r); } return out; } // nor a button
 function crosses(ax, ay, bx, by, h, s, H) { for (let i = 0; i <= 24; i++) { const u = i / 24, x = lerp(ax, bx, u), y = lerp(ay, by, u) - 4 * h * u * (1 - u); for (const r of H) if (x + s * .72 > r.left && x - s * .72 < r.right && y > r.top && y - s * 1.02 < r.bottom) return true; } return false; }
 const clearOf = () => { const g = document.createRange(); g.selectNodeContents($('.lh h2')); return innerWidth > 820 || innerWidth > innerHeight ? g.getClientRects() : []; };
 async function goTo(host, o = {}) {
