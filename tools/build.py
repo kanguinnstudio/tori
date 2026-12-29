@@ -5,9 +5,9 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert
 from page import EN, AR, V, page, header, footer, badge
 def seo(name, d):
     """the plain pages: which address is the English one, which the Arabic"""
-    B = 'https://torisudoku.com/'; D = {'privacy': {'en': 'What Tori keeps on your phone, what it sends and why. No ads, no tracking.', 'ar': 'وش يبقى في جوالك، ووش يرسله توري، وليش. بدون إعلانات ولا تتبّع.'}, 'delete-account': {'en': 'How to delete your Tori Sudoku account and its data.', 'ar': 'كيف تحذف حسابك في توري سودوكو وبياناته.'}}[name][d['lang']]
+    B = 'https://torisudoku.com/'
     me = B + ('ar/' if d['lang'] == 'ar' else '') + name + '/'
-    return f'\n<meta name="description" content="{D}">\n<link rel="canonical" href="{me}"><link rel="alternate" hreflang="en" href="{B}{name}/"><link rel="alternate" hreflang="ar" href="{B}ar/{name}/">'
+    return f'\n<link rel="canonical" href="{me}"><link rel="alternate" hreflang="en" href="{B}{name}/"><link rel="alternate" hreflang="ar" href="{B}ar/{name}/">'
 def shell(d, title, main, other, robots=''):
     home = '/' if d['lang'] == 'en' else '/ar/'
     return f'''<!doctype html>
