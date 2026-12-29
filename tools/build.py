@@ -39,5 +39,5 @@ if __name__ == '__main__':
     open(R + '/index.html', 'w').write(page(EN)); open(R + '/ar/index.html', 'w').write(page(AR))
     open(R + '/404.html', 'w').write(shell(EN, 'Page not found', MISSING, '/ar/', '<meta name="robots" content="noindex">'))
     legal('privacy', 'Privacy policy', 'سياسة الخصوصية'); legal('delete-account', 'Delete your account', 'حذف حسابك')
-    open(R + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://torisudoku.com/{p}</loc></url>\n' for p in ('', 'ar/', 'privacy/', 'ar/privacy/', 'delete-account/', 'ar/delete-account/')) + '</urlset>\n')
+    open(R + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>https://torisudoku.com/{p}</loc></url>\n' for p in ('', 'ar/', 'play/', 'play/ar/', 'privacy/', 'ar/privacy/', 'delete-account/', 'ar/delete-account/')) + '</urlset>\n')
     print('ok')
