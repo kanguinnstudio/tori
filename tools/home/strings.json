@@ -1,0 +1,537 @@
+{
+ "brand.name": {
+  "en": "Tori Sudoku",
+  "ar": "توري سودوكو",
+  "where": "Name beside the logo, header and footer"
+ },
+ "meta.title": {
+  "en": "Tori Sudoku: sudoku that teaches you",
+  "ar": "توري سودوكو: سودوكو يعلّمك وأنت تلعب",
+  "where": "Browser tab and search result title"
+ },
+ "meta.description": {
+  "en": "Sudoku that teaches you while you play. Hints that show where and why, three new puzzles a day, a Library of 200 puzzles, no ads.",
+  "ar": "سودوكو يعلّمك وأنت تلعب. توري يدلّك على الخطوة الجاية ويشرح لك ليش. فيه 3 ألغاز جديدة كل يوم، ومكتبة فيها 200 لغز تتدرّج فيها، وبدون إعلانات.",
+  "where": "Search result description"
+ },
+ "nav.skip": {
+  "en": "Skip to the page",
+  "ar": "انتقل للصفحة",
+  "where": "Keyboard-only link that jumps past the header"
+ },
+ "nav.home": {
+  "en": "Tori Sudoku, top of the page",
+  "ar": "توري سودوكو، أول الصفحة",
+  "where": "Screen reader label of the logo link"
+ },
+ "nav.get": {
+  "en": "Get the app",
+  "ar": "حمّل التطبيق",
+  "where": "Black button in the header (goes to Google Play)"
+ },
+ "nav.other_language": {
+  "en": "العربية",
+  "ar": "English",
+  "where": "Header link to the other language"
+ },
+ "hero.title": {
+  "en": "Sudoku that teaches you.",
+  "ar": "سودوكو يعلّمك وأنت تلعب.",
+  "where": "First screen, the big headline"
+ },
+ "hero.lead": {
+  "en": "Three new puzzles a day. When you’re stuck, Tori shows you where to look, and why.",
+  "ar": "3 ألغاز جديدة كل يوم. وإذا علقت، توري يدلّك وين تطالع ويشرح لك ليش.",
+  "where": "First screen, under the headline"
+ },
+ "hero.iphone": {
+  "en": "iPhone is coming soon.",
+  "ar": "الآيفون قريب.",
+  "where": "First screen, beside the Google Play badge"
+ },
+ "badge.alt": {
+  "en": "Get it on Google Play",
+  "ar": "حمّله من Google Play",
+  "where": "Screen reader text of the official Google Play badge"
+ },
+ "hero.keys_label": {
+  "en": "Pick the missing digit",
+  "ar": "اختر الرقم الناقص",
+  "where": "Screen reader label of the three digit keys in the first screen"
+ },
+ "game.q": {
+  "en": "One digit is missing. Which one?",
+  "ar": "ناقص رقم واحد. أي رقم؟",
+  "where": "First screen game: the question under the box"
+ },
+ "game.dup": {
+  "en": "{d} is already in this box.",
+  "ar": "الرقم {d} موجود في المربع.",
+  "where": "First screen game: wrong digit picked. {d} = the digit"
+ },
+ "game.done": {
+  "en": "That was 9 cells. The app has 81.",
+  "ar": "هذي 9 خانات. التطبيق فيه 81.",
+  "where": "First screen game: after three right answers in a row"
+ },
+ "game.tori": {
+  "en": "Tori says {d}. Your turn next.",
+  "ar": "توري يقول {d}. الدور عليك.",
+  "where": "First screen game: Tori fills one in himself. {d} = the digit"
+ },
+ "game.full": {
+  "en": "{d} is home. Try the empty one.",
+  "ar": "الرقم {d} في مكانه. جرّب الفاضية.",
+  "where": "First screen game: a filled cell was tapped. {d} = the digit"
+ },
+ "game.note": {
+  "en": "{a} or {b}. Too early to say.",
+  "ar": "{a} أو {b}. بدري نحكم.",
+  "where": "X-Wing scene: an empty cell with two possible digits was tapped. {a} and {b} = the digits"
+ },
+ "game.notes": {
+  "en": "{a}. Too early to say.",
+  "ar": "{a}. بدري نحكم.",
+  "where": "X-Wing scene: an empty cell with more possible digits was tapped. {a} = the list"
+ },
+ "game.key": {
+  "en": "This is the one. Keep going.",
+  "ar": "هذي هي. كمّل.",
+  "where": "X-Wing scene: the cell that will become 4 was tapped"
+ },
+ "game.solved": {
+  "en": "Solved.",
+  "ar": "انحل.",
+  "where": "X-Wing scene: an already solved cell was tapped"
+ },
+ "game.right_1": {
+  "en": "{d} it is.",
+  "ar": "صح، {d}.",
+  "where": "First screen game: right digit, answer 1 of 3 in rotation. {d} = the digit"
+ },
+ "game.right_2": {
+  "en": "Yes. {d}.",
+  "ar": "عليك نور، {d}.",
+  "where": "First screen game: right digit, answer 2 of 3 in rotation. {d} = the digit"
+ },
+ "game.right_3": {
+  "en": "{d}. You’re warming up.",
+  "ar": "{d}. بديت تسخن.",
+  "where": "First screen game: right digit, answer 3 of 3 in rotation. {d} = the digit"
+ },
+ "teach.1_title": {
+  "en": "Stuck? Good.",
+  "ar": "وين نطالع؟",
+  "where": "X-Wing scene, step 1 headline (before he starts)"
+ },
+ "teach.1_text": {
+  "en": "21 empty cells, and not one gives itself away. This is where the teaching starts.",
+  "ar": "باقي 21 خانة فاضية، والخطوة الجاية مو واضحة. خلّنا نشوف كيف يبدأ توري.",
+  "where": "X-Wing scene, step 1 text"
+ },
+ "teach.2_title": {
+  "en": "Tori looks at one digit.",
+  "ar": "خلّ عينك على 8",
+  "where": "X-Wing scene, step 2 headline (the two columns light up)"
+ },
+ "teach.2_text": {
+  "en": "Follow the 8s. In the first column, 8 fits in only two cells. In the last column, the same two rows.",
+  "ar": "في أول عمود، 8 ما يركب إلا في خانتين. وفي آخر عمود، له خانتين على نفس الصفين.",
+  "where": "X-Wing scene, step 2 text"
+ },
+ "teach.3_title": {
+  "en": "Then he shows you why.",
+  "ar": "الأماكن ترسم تقاطع",
+  "where": "X-Wing scene, step 3 headline (he draws the X)"
+ },
+ "teach.3_text": {
+  "en": "Join the corners and you get an X. Whichever way the 8s land, they take opposite corners. It’s called an X-Wing.",
+  "ar": "الأماكن الأربع ترسم مستطيل. إذا وصلنا الزوايا المتقابلة، تتقاطع الخطوط. وين ما كتبنا 8 في أول عمود، الـ8 في آخر عمود لازم يكون في الزاوية المقابلة.",
+  "where": "X-Wing scene, step 3 text"
+ },
+ "teach.4_title": {
+  "en": "So the others can go.",
+  "ar": "اشطب 8 من باقي الصفين",
+  "where": "X-Wing scene, step 4 headline (the 8s are pecked out of the bottom row)"
+ },
+ "teach.4_text": {
+  "en": "The top and bottom rows get their 8 from a corner. So Tori pecks it out of every other cell there.",
+  "ar": "في كل صف من الصفين، 8 محجوز لخانة عند زاوية. توري ينقر احتمالات 8 في باقي خانات الصفين ويشطبها.",
+  "where": "X-Wing scene, step 4 text"
+ },
+ "teach.5_title": {
+  "en": "Now it can only be 4.",
+  "ar": "ما بقى إلا 4",
+  "where": "X-Wing scene, step 5 headline (4 is written)"
+ },
+ "teach.5_text": {
+  "en": "This cell was 4 or 8. The 8 is gone. You’d have written the 4 before he did.",
+  "ar": "هالخانة كانت تقبل 4 أو 8. بعد ما شطبنا 8، صار مكان 4 واضح.",
+  "where": "X-Wing scene, step 5 text"
+ },
+ "teach.6_title": {
+  "en": "And the rest falls.",
+  "ar": "ومنها نكمّل الحل",
+  "where": "X-Wing scene, step 6 headline (the board fills up)"
+ },
+ "teach.6_text": {
+  "en": "One 4, and the other 20 cells come one after another. You solved it. Tori only pointed.",
+  "ar": "بعد ما كتبنا 4، بان مكان الرقم اللي بعده. وهكذا تنحل الـ20 خانة الباقية، خطوة خطوة.",
+  "where": "X-Wing scene, step 6 text"
+ },
+ "teach.bar_1": {
+  "en": "Where",
+  "ar": "وين",
+  "where": "X-Wing scene, label of progress bar 1"
+ },
+ "teach.bar_2": {
+  "en": "Why",
+  "ar": "ليش",
+  "where": "X-Wing scene, label of progress bar 2"
+ },
+ "teach.bar_3": {
+  "en": "The digit",
+  "ar": "الرقم",
+  "where": "X-Wing scene, label of progress bar 3"
+ },
+ "teach.board_label": {
+  "en": "A real puzzle. Use the arrow keys to visit its empty cells.",
+  "ar": "لغز حقيقي. تنقّل بين خاناته الفاضية بالأسهم.",
+  "where": "Screen reader label of the X-Wing board"
+ },
+ "teach.cell_label": {
+  "en": "Row {r}, column {c}, empty",
+  "ar": "صف {r}، عمود {c}، فاضية",
+  "where": "Screen reader label of an empty cell. {r} = row, {c} = column"
+ },
+ "day.1_title": {
+  "en": "Three new puzzles a day.",
+  "ar": "3 ألغاز جديدة كل يوم",
+  "where": "Three-a-day scene, headline 1 (morning, he stands on Easy)"
+ },
+ "day.1_text": {
+  "en": "Easy goes well with coffee. About 5 minutes.",
+  "ar": "ابدأ بالسهل مع قهوتك. ياخذ حوالي 5 دقايق.",
+  "where": "Three-a-day scene, text 1"
+ },
+ "day.2_title": {
+  "en": "One for the bus.",
+  "ar": "لغز للمشوار",
+  "where": "Three-a-day scene, headline 2 (midday, he stands on Medium)"
+ },
+ "day.2_text": {
+  "en": "Medium. About 10 minutes, or two stops too far.",
+  "ar": "المتوسط ياخذ حوالي 10 دقايق.",
+  "where": "Three-a-day scene, text 2"
+ },
+ "day.3_title": {
+  "en": "One to end on.",
+  "ar": "لغز تختم فيه يومك",
+  "where": "Three-a-day scene, headline 3 (evening, he stands on Hard)"
+ },
+ "day.3_text": {
+  "en": "Hard. About 20 minutes, and worth it.",
+  "ar": "إذا ودّك بتحدّي، الصعب ياخذ حوالي 20 دقيقة.",
+  "where": "Three-a-day scene, text 3"
+ },
+ "day.4_title": {
+  "en": "That’s today kept.",
+  "ar": "سلسلتك مستمرة",
+  "where": "Three-a-day scene, headline 4 (night, the flame lights)"
+ },
+ "day.4_text": {
+  "en": "One puzzle keeps your flame lit. Do all three and the day counts as full.",
+  "ar": "لغز واحد يكفي عشان تحافظ على سلسلتك. وإذا حليت الثلاثة، ينحسب لك يوم كامل.",
+  "where": "Three-a-day scene, text 4"
+ },
+ "day.5_title": {
+  "en": "Missed a day?",
+  "ar": "فاتك يوم؟",
+  "where": "Three-a-day scene, headline 5 (the wing covers a missed day)"
+ },
+ "day.5_text": {
+  "en": "A wing covers it, all by itself. You earn wings by playing, three feathers each.",
+  "ar": "إذا عندك جناح، يغطّي اليوم تلقائياً. كل 3 ريشات تجمعها باللعب تعطيك جناح.",
+  "where": "Three-a-day scene, text 5"
+ },
+ "day.easy": {
+  "en": "Easy",
+  "ar": "سهل",
+  "where": "Three-a-day scene, on the column under the board"
+ },
+ "day.medium": {
+  "en": "Medium",
+  "ar": "متوسط",
+  "where": "Three-a-day scene, on the column under the board"
+ },
+ "day.hard": {
+  "en": "Hard",
+  "ar": "صعب",
+  "where": "Three-a-day scene, on the column under the board"
+ },
+ "day.streak": {
+  "en": "days in a row",
+  "ar": "يوم في السلسلة",
+  "where": "Night scene, reads after the big number 24"
+ },
+ "week.sun": {
+  "en": "S",
+  "ar": "ح",
+  "where": "Night scene, one-letter day name under the week squares"
+ },
+ "week.mon": {
+  "en": "M",
+  "ar": "ن",
+  "where": "Night scene, one-letter day name under the week squares"
+ },
+ "week.tue": {
+  "en": "T",
+  "ar": "ث",
+  "where": "Night scene, one-letter day name under the week squares"
+ },
+ "week.wed": {
+  "en": "W",
+  "ar": "ر",
+  "where": "Night scene, one-letter day name under the week squares"
+ },
+ "week.thu": {
+  "en": "T",
+  "ar": "خ",
+  "where": "Night scene, one-letter day name under the week squares"
+ },
+ "week.fri": {
+  "en": "F",
+  "ar": "ج",
+  "where": "Night scene, one-letter day name under the week squares"
+ },
+ "week.sat": {
+  "en": "S",
+  "ar": "س",
+  "where": "Night scene, one-letter day name under the week squares"
+ },
+ "library.title": {
+  "en": "200 puzzles, one climb.",
+  "ar": "200 لغز في 10 مراحل",
+  "where": "Library scene headline"
+ },
+ "library.text": {
+  "en": "The Library starts with what’s certain and adds one technique at a time. 20 puzzles a step.",
+  "ar": "ابدأ بالأرقام اللي تعرف مكانها، وتعلّم تقنية جديدة مع كل مرحلة. في كل مرحلة 20 لغز.",
+  "where": "Library scene text"
+ },
+ "library.first_flight": {
+  "en": "First Flight",
+  "ar": "أول طيران",
+  "where": "Library step 1, name (same as in the app)"
+ },
+ "library.first_flight_text": {
+  "en": "Fill in what’s certain",
+  "ar": "ابدأ بالأرقام اللي تعرف مكانها",
+  "where": "Library step 1, one line under the name"
+ },
+ "library.hidden_singles": {
+  "en": "Hidden Singles",
+  "ar": "مكان وحيد",
+  "where": "Library step 2, name (same as in the app)"
+ },
+ "library.hidden_singles_text": {
+  "en": "The only spot left",
+  "ar": "رقم ما له إلا خانة وحدة",
+  "where": "Library step 2, one line under the name"
+ },
+ "library.pointing": {
+  "en": "Pointing",
+  "ar": "رقم محصور",
+  "where": "Library step 3, name (same as in the app)"
+ },
+ "library.pointing_text": {
+  "en": "When a box points down a line",
+  "ar": "كل أماكن الرقم على صف أو عمود داخل مربع",
+  "where": "Library step 3, one line under the name"
+ },
+ "library.naked_pairs": {
+  "en": "Naked Pairs",
+  "ar": "زوج مكشوف",
+  "where": "Library step 4, name (same as in the app)"
+ },
+ "library.naked_pairs_text": {
+  "en": "Two cells, two digits",
+  "ar": "خانتين ما تقبل إلا نفس الرقمين",
+  "where": "Library step 4, one line under the name"
+ },
+ "library.hidden_pairs": {
+  "en": "Hidden Pairs",
+  "ar": "زوج مخفي",
+  "where": "Library step 5, name (same as in the app)"
+ },
+ "library.hidden_pairs_text": {
+  "en": "Two digits, two cells",
+  "ar": "رقمين محصورين في نفس الخانتين",
+  "where": "Library step 5, one line under the name"
+ },
+ "library.triples": {
+  "en": "Triples",
+  "ar": "ثلاثيات",
+  "where": "Library step 6, name (same as in the app)"
+ },
+ "library.triples_text": {
+  "en": "Same idea, one size up",
+  "ar": "نفس فكرة الأزواج، مع ثلاث خانات و3 أرقام",
+  "where": "Library step 6, one line under the name"
+ },
+ "library.x_wing": {
+  "en": "X-Wing",
+  "ar": "تقاطع",
+  "where": "Library step 7, name (same as in the app)"
+ },
+ "library.x_wing_text": {
+  "en": "You just learned this one",
+  "ar": "4 خانات على زوايا مستطيل",
+  "where": "Library step 7, one line under the name"
+ },
+ "library.xy_wing": {
+  "en": "XY-Wing",
+  "ar": "جناحين",
+  "where": "Library step 8, name (same as in the app)"
+ },
+ "library.xy_wing_text": {
+  "en": "A pivot and two wings",
+  "ar": "محور وخانتين يرتبطون فيه",
+  "where": "Library step 8, one line under the name"
+ },
+ "library.mixed_medium": {
+  "en": "Mixed: Medium",
+  "ar": "خليط متوسط",
+  "where": "Library step 9, name (same as in the app)"
+ },
+ "library.mixed_medium_text": {
+  "en": "Put it all together",
+  "ar": "جرّب أكثر من تقنية في اللغز",
+  "where": "Library step 9, one line under the name"
+ },
+ "library.mixed_hard": {
+  "en": "Mixed: Hard",
+  "ar": "خليط صعب",
+  "where": "Library step 10, name (same as in the app)"
+ },
+ "library.mixed_hard_text": {
+  "en": "The long climb",
+  "ar": "جمّع اللي تعلّمته في أصعب مرحلة",
+  "where": "Library step 10, one line under the name"
+ },
+ "more.title": {
+  "en": "Then it gets out of your way.",
+  "ar": "العب على راحتك",
+  "where": "Headline above the smaller features"
+ },
+ "more.one_hand_title": {
+  "en": "One hand is enough.",
+  "ar": "يد وحدة تكفي",
+  "where": "Feature tile: one_hand, headline"
+ },
+ "more.one_hand_text": {
+  "en": "The board comes down to your thumb.",
+  "ar": "قرّب اللوحة من إبهامك.",
+  "where": "Feature tile: one_hand, text"
+ },
+ "more.one_hand_label": {
+  "en": "Move the board",
+  "ar": "حرّك اللوحة",
+  "where": "Screen reader label of the phone drawing (a button)"
+ },
+ "more.light_dark_title": {
+  "en": "Light, dark, big, small.",
+  "ar": "فاتح أو داكن",
+  "where": "Feature tile: light_dark, headline"
+ },
+ "more.light_dark_text": {
+  "en": "Phones and tablets, day and night.",
+  "ar": "اختر اللي يريح عينك على الجوال أو الجهاز اللوحي.",
+  "where": "Feature tile: light_dark, text"
+ },
+ "more.light_dark_label": {
+  "en": "Switch light and dark",
+  "ar": "بدّل بين الفاتح والداكن",
+  "where": "Screen reader label of the tablet drawing (a button)"
+ },
+ "more.expert_title": {
+  "en": "Expert mode.",
+  "ar": "وضع الخبير",
+  "where": "Feature tile: expert, headline"
+ },
+ "more.expert_text": {
+  "en": "Paint the cells, keep corner notes, and get hints that only name the technique. Tap to paint.",
+  "ar": "لوّن الخانات واكتب ملاحظات في الزوايا. التلميح يكتفي باسم التقنية ومكانها. اضغط على خانة ولوّنها.",
+  "where": "Feature tile: expert, text"
+ },
+ "more.expert_label": {
+  "en": "Paint this cell",
+  "ar": "لوّن هالخانة",
+  "where": "Screen reader label of a paintable cell"
+ },
+ "more.widget_title": {
+  "en": "Your streak, on your home screen.",
+  "ar": "سلسلتك على شاشة جوالك",
+  "where": "Feature tile: widget, headline"
+ },
+ "more.widget_text": {
+  "en": "Today’s three are one tap away.",
+  "ar": "شوف سلسلتك على الشاشة الرئيسية، وافتح أي لغز من ألغاز اليوم بلمسة.",
+  "where": "Feature tile: widget, text"
+ },
+ "more.widget_label": {
+  "en": "Tori home-screen widget: a 23-day streak and today’s three puzzles",
+  "ar": "أداة توري على الشاشة الرئيسية: سلسلة 23 يوم وألغاز اليوم",
+  "where": "Alt text of the widget picture"
+ },
+ "ad.title": {
+  "en": "This is where the ad would go.",
+  "ar": "هنا مكان الإعلان",
+  "where": "Empty ad slot, headline (Tori sleeps on it)"
+ },
+ "ad.text": {
+  "en": "There isn’t one. Tori naps here instead.",
+  "ar": "توري حجزه للغفوة.",
+  "where": "Empty ad slot, text"
+ },
+ "end.title": {
+  "en": "Today’s three are waiting.",
+  "ar": "ألغاز اليوم تنتظرك.",
+  "where": "Last scene headline"
+ },
+ "end.devices": {
+  "en": "For Android phones and tablets. iPhone is coming soon.",
+  "ar": "على جوالات أندرويد وأجهزته اللوحية. والآيفون قريب.",
+  "where": "Last scene, under the badge"
+ },
+ "end.account": {
+  "en": "No account needed. Sign in only if you want your progress on another device.",
+  "ar": "تقدر تلعب بدون حساب. سجّل دخولك إذا تبي تكمّل من جهاز ثاني.",
+  "where": "Last scene, small line"
+ },
+ "footer.follow": {
+  "en": "Follow Tori",
+  "ar": "تابع توري",
+  "where": "Footer, heading over X and Instagram"
+ },
+ "footer.write": {
+  "en": "Write to us",
+  "ar": "راسلنا",
+  "where": "Footer, heading over the e-mail address"
+ },
+ "footer.data": {
+  "en": "Your data",
+  "ar": "بياناتك",
+  "where": "Footer, heading over the two links below"
+ },
+ "footer.privacy": {
+  "en": "Privacy",
+  "ar": "الخصوصية",
+  "where": "Footer, link"
+ },
+ "footer.delete": {
+  "en": "Delete your account",
+  "ar": "حذف حسابك",
+  "where": "Footer, link"
+ }
+}
