@@ -66,42 +66,42 @@
  },
  "game.dup": {
   "en": "{d} is already in this box.",
-  "ar": "الرقم {d} موجود في المربع.",
+  "ar": "الرقم {d} موجود من قبل في هالمربع.",
   "where": "First screen game: wrong digit picked. {d} = the digit"
  },
  "game.done": {
   "en": "That was 9 cells. The app has 81.",
-  "ar": "هذي 9 خانات. التطبيق فيه 81.",
+  "ar": "هذي 9 خانات. في التطبيق تلعب على لوحة فيها 81 خانة.",
   "where": "First screen game: after three right answers in a row"
  },
  "game.tori": {
   "en": "Tori says {d}. Your turn next.",
-  "ar": "توري يقول {d}. الدور عليك.",
+  "ar": "توري اختار {d}. الحين دورك.",
   "where": "First screen game: Tori fills one in himself. {d} = the digit"
  },
  "game.full": {
   "en": "{d} is home. Try the empty one.",
-  "ar": "الرقم {d} في مكانه. جرّب الفاضية.",
+  "ar": "الرقم {d} في مكانه. جرّب الخانة الفاضية.",
   "where": "First screen game: a filled cell was tapped. {d} = the digit"
  },
  "game.note": {
   "en": "{a} or {b}. Too early to say.",
-  "ar": "{a} أو {b}. بدري نحكم.",
+  "ar": "{a} أو {b}. للحين ما نعرف أي واحد.",
   "where": "X-Wing scene: an empty cell with two possible digits was tapped. {a} and {b} = the digits"
  },
  "game.notes": {
   "en": "{a}. Too early to say.",
-  "ar": "{a}. بدري نحكم.",
+  "ar": "ممكن {a}، بس للحين ما نقدر نحدد.",
   "where": "X-Wing scene: an empty cell with more possible digits was tapped. {a} = the list"
  },
  "game.key": {
   "en": "This is the one. Keep going.",
-  "ar": "هذي هي. كمّل.",
+  "ar": "ركّز على هالخانة وكمّل.",
   "where": "X-Wing scene: the cell that will become 4 was tapped"
  },
  "game.solved": {
   "en": "Solved.",
-  "ar": "انحل.",
+  "ar": "هالخانة محلولة.",
   "where": "X-Wing scene: an already solved cell was tapped"
  },
  "game.right_1": {
@@ -116,7 +116,7 @@
  },
  "game.right_3": {
   "en": "{d}. You’re warming up.",
-  "ar": "{d}. بديت تسخن.",
+  "ar": "{d} في مكانه. كمّل!",
   "where": "First screen game: right digit, answer 3 of 3 in rotation. {d} = the digit"
  },
  "teach.1_title": {
@@ -531,7 +531,7 @@
  },
  "footer.delete": {
   "en": "Delete your account",
-  "ar": "حذف حسابك",
+  "ar": "حذف الحساب",
   "where": "Footer, link"
  }
 }
