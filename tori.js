@@ -22,7 +22,7 @@ const POSE = {
   wave: { wing: -75, beak: .75, eye: 'happy' }, cheer: { tilt: -10, wing: -85, far: -100, beak: 1, eye: 'happy' },
   xwing: { wing: -60, far: -100, beak: .75, eye: 'happy' }, proud: { tilt: -14, wing: 50, eye: 'content' },
   oops: { tilt: 12, far: -110, eye: 'oops' }, surprised: { tilt: -4, wing: -30, far: -80, beak: .75, px: 22.6, py: 19.6, acc: 'bang' },
-  sit: { sit: 1, by: 0 }, sitwave: { sit: 1, wing: -70, beak: .75, eye: 'happy' }, sleep: { nap: 1, by: 9.5, tilt: 0, wing: 45, eye: 'shut', acc: 'zzz' }
+  sit: { sit: 1, by: 0 }, sitlook: { sit: 1, tilt: -7, px: 20.4, py: 17.6 }, sitwave: { sit: 1, wing: -70, beak: .75, eye: 'happy' }, sleep: { nap: 1, by: 9.5, tilt: 0, wing: 45, eye: 'shut', acc: 'zzz' }
 };
 const T = { host: null, size: 1, ox: 0, oy: 0, P: { ...REST }, V: {}, G: { ...REST }, pose: 'stand', face: 1, fs: 1, tone: 'ink', acts: [], M: null, live: null, squeeze: 1, eye: 'open', acc: '' };
 for (const k in REST) T.V[k] = 0;
@@ -255,7 +255,7 @@ function stairs(p, a, b) { const u = seg(p, a, b) * 8.45, i = Math.min(8, Math.f
 function teachDraw(p) {
   tcap(p < .09 ? 0 : p < .22 ? 1 : p < .5 ? 2 : p < .61 ? 3 : p < .72 ? 4 : 5);
   const st = p < .09 ? -1 : p < .22 ? 0 : p < .61 ? 1 : 2; bars.forEach((b, i) => { flag(b, 'is', i === st); flag(b, 'was', i < st); });
-  flag(tb, 'eights', p > .1 && p < .72);
+  flag(tb, 'eights', p > .1 && p < .72); flag(tb, 'struck', p > .6);
   flag(q('.hc1'), 'is', p > .115 && p < .5); flag(q('.hc9'), 'is', p > .165 && p < .5); flag(q('.hr1'), 'is', p > .5 && p < .73); flag(q('.hr9'), 'is', p > .51 && p < .73);
   [[A0, A1], [B0, B1]].forEach(([a, b], k) => { const s = stairs(p, a, b), l = p <= a ? 0 : clamp((s.i - 1 + ease(s.pk)) / 8); X[k].style.strokeDashoffset = 1 - l; X[k].style.visibility = l > 0 ? '' : 'hidden'; flag(X[k], 'fade', p > .52);
     const n = Math.min(8, s.i), h = s.hop, x = (n - .2 + h) * cc, y = (n + ease(h) - .55 * 4 * h * (1 - h)) * cc; px[k].style.transform = `translate(${f2(k ? cc * 9 - x : x)}px,${f2(y)}px)`; });
@@ -280,22 +280,30 @@ hits.forEach((h, i) => { h.addEventListener('click', () => { const c = h.dataset
   h.addEventListener('keydown', e => { const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!s) return; e.preventDefault(); const n = hits[(i + s + hits.length) % hits.length]; h.tabIndex = -1; n.tabIndex = 0; n.focus({ preventScroll: true }); }); });
 
 /* day */
-const walkT = p => ease(seg(p, .69, .785));
+const DZ = .8, old = p => p / DZ; // the last fifth of the scene is the missed day
+const walkT = p => ease(seg(old(p), .69, .785));
 /* the camera pans to the fire and he walks along the ground with it */
-const stroll = add => { const ph = stride / (8 * T.size / 34) * Math.PI, w = (p, i) => { add[i + 'dx'] = -4 * Math.cos(p); add[i + 'dy'] = -Math.max(0, -Math.sin(p)) * 3.6; }; if (day.p > .691 && day.p < .784) { w(ph, 'a'); w(ph + Math.PI, 'b'); add.by = -Math.abs(Math.sin(ph)) * 1.3; } T.face = -D; };
+const stroll = add => { const ph = stride / (8 * T.size / 34) * Math.PI, w = (p, i) => { add[i + 'dx'] = -4 * Math.cos(p); add[i + 'dy'] = -Math.max(0, -Math.sin(p)) * 3.6; }; if (old(day.p) > .691 && old(day.p) < .784) { w(ph, 'a'); w(ph + Math.PI, 'b'); add.by = -Math.abs(Math.sin(ph)) * 1.3; } T.face = -D; };
 const dcap = caps($('.day')), dpin = $('.day .pin'), sun = $('.sun'), night = $('.night'), pfEl = $('#pf'), seat = $('.seat'), camp = $('.camp'), world = $('.world'), tows = $$('.tower').map(t => { const a = $$('.a', t); return a; });
+const craft = $('.craft'), fes = $$('.fe', craft), wi = $('.wi', craft), missI = $('.week .miss i');
 let dark = 0, sunSz = 200, capBase = 260, wx = [0, 0], stride = 0;
-const day = new Scene('#day', p => {
+const day = new Scene('#day', q => {
+  const p = old(q);
   dcap(p < .2 ? 0 : p < .41 ? 1 : p < .616 ? 2 : p < .775 && innerHeight < 500 ? -1 : p < .88 ? 3 : 4);
   [[.01, .18], [.23, .39], [.45, .6]].forEach(([a, b], i) => { const n = Math.floor(seg(p, a, b) * (tows[i].length + .01)); if (tows[i].n !== n) { tows[i].n = n; tows[i].forEach((d, k) => flag(d, 'is', k < n)); } });
-  const t = seg(p, 0, .6), sz = sunSz, H = day.h - $('.ground').offsetHeight, W = day.w - sz, tall = innerHeight > innerWidth;
-  const x = lerp(.01, tall ? .62 : .6, t) * W, lift = Math.sin(Math.PI * clamp((tall ? .26 : .18) + (tall ? .74 : .82) * t)) ** (tall ? .35 : .5);
-  const y = -lift * Math.max(0, H - sz - capBase) + sz * 1.1 * seg(t, .8, 1); // highest point: just under the words
+  const tall = innerHeight > innerWidth, t = seg(p, 0, tall ? .36 : .62), sz = sunSz, H = day.h - $('.ground').offsetHeight, W = day.w - sz; // tall screens: the sun runs one tower ahead of Tori, so they never overlap
+  // half a circle: up from behind the ground, over the top, down behind it again
+  const an = Math.PI * t, x = lerp(tall ? .3 : innerHeight < 500 ? .43 : .33, tall ? 1.04 : .97, (1 - Math.cos(an)) / 2) * W, top = tall ? Math.max(0, H - sz - capBase) : H - sz * 1.12; // wide screens: over the skyline, clear of the words
+  const y = sz * 1.12 - Math.sin(an) * (top + sz * 1.12);
   sun.style.transform = `translate(${f2(D > 0 ? x : W - x)}px,${f2(y)}px)`; sun.style.visibility = p > .66 ? 'hidden' : '';
   dark = ease(seg(p, .6, .665)); night.style.transform = `scaleY(${dark.toFixed(4)})`; flag(dpin, 'dusk', dark > .9);
-  world.style.transform = `translate(${f2(-D * day.w * walkT(p))}px,0)`;
-  pfEl.style.transform = `translateX(${f2(lerp(wx[0], wx[1], walkT(p)))}px)`; stride = walkT(p) * (day.w - Math.abs(wx[1] - wx[0]));
-  flag(dpin, 'camped', p > .77); flag(dpin, 'lit', p > .81); flag(dpin, 'winged', p > .905);
+  world.style.transform = `translate(${f2(-D * day.w * walkT(q))}px,0)`;
+  pfEl.style.transform = `translateX(${f2(lerp(wx[0], wx[1], walkT(q)))}px)`; stride = walkT(q) * (day.w - Math.abs(wx[1] - wx[0]));
+  flag(dpin, 'camped', p > .77); flag(dpin, 'lit', p > .81);
+  // the missed day: 24 cracks, three feathers gather, they are a wing, the wing lands on the day, 24 is whole again
+  flag(dpin, 'cracked', q > .725 && q < .975); flag(dpin, 'apart', q > .725 && q < .935); [.755, .785, .815].forEach((a, i) => flag(fes[i], 'is', q > a));
+  flag(craft, 'joined', q > .865); const fly = q > .905; if (fly !== craft.fly) { craft.fly = fly; if (fly) { const a = wi.getBoundingClientRect(), b = missI.getBoundingClientRect(); wi.style.transform = `translate(${f2(b.left + b.width / 2 - a.left - a.width / 2)}px,${f2(b.top + b.height / 2 - a.top - a.height / 2)}px) scale(${f2(b.width * .8 / a.width)})`; } else wi.style.transform = ''; }
+  flag(dpin, 'winged', q > .935);
 });
 /* library */
 const lib$ = $$('.lib .move'), cols = $$('.lib .col'); let LW = 300, LH = 90;
@@ -324,10 +332,10 @@ function plan() {
     C(teach.at(.735), 'pc', { tone: 'lit', pose: 'proud', face: 'l' }),
     C(teach.at(.915), 'pc', { tone: 'lit', pose: 'cheer', face: 'l', jump: true, enter: () => flap(4) }),
     C(day.top - vh * .42, 'pt0', { pose: 'happy', face: 'out' }),
-    C(day.at(.04), 'pt0', { pose: 'look', face: 'out' }),
-    C(day.at(.2), 'pt1', { pose: 'stand', face: 'in' }), C(day.at(.41), 'pt2', { pose: 'think', face: 'out', toneOf: toneHere }),
-    C(day.at(.585), 'pt2', { pose: 'happy', face: 'in', toneOf: toneHere }),
-    C(day.at(.672), 'pf', { tone: 'lit', pose: 'stand', face: 'in', live: stroll, low: true }), C(day.at(.79), 'pf', { tone: 'lit', pose: 'sit', face: 'in' }), C(day.at(.895), 'pf', { tone: 'lit', pose: 'sitwave', face: 'in', enter: () => flap(4) }),
+    C(day.at(.04 * DZ), 'pt0', { pose: 'look', face: 'out' }),
+    C(day.at(.2 * DZ), 'pt1', { pose: 'stand', face: 'in' }), C(day.at(.41 * DZ), 'pt2', { pose: 'think', face: 'out', toneOf: toneHere }),
+    C(day.at(.585 * DZ), 'pt2', { pose: 'happy', face: 'in', toneOf: toneHere }),
+    C(day.at(.672 * DZ), 'pf', { tone: 'lit', pose: 'stand', face: 'in', live: stroll, low: true }), C(day.at(.79 * DZ), 'pf', { tone: 'lit', pose: 'sit', face: 'in' }), C(day.at(.725), 'pf', { tone: 'lit', pose: 'sitlook', face: 'in' }), C(day.at(.94), 'pf', { tone: 'lit', pose: 'sitwave', face: 'in', enter: () => flap(4) }),
     ...Array.from({ length: 10 }, (_, i) => C(i ? lib.at(libAt(i)) : lib.top - vh * .3, 'pl' + i, { pose: i === 9 ? 'cheer' : i === 6 ? 'xwing' : i % 3 === 2 ? 'up' : 'stand', face: i === 9 ? 'out' : 'in', low: true, clear: true, enter: i === 9 ? () => flap(5) : null })),
     C(docY('ps1') - vh * .8, 'ps1', { side: true, pose: 'happy', face: 'out' }),
     ...(wide ? [C(docY('ps1') - vh * .5, 'ps2', { side: true, pose: 'look', face: 'in' })] : []),

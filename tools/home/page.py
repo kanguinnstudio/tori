@@ -27,7 +27,7 @@ def teach_board():
         x,y=i%9*100,i//9*100
         if START[i]!='.': o+=f'<text class="g" x="{x+50}" y="{y+72}" style="--w:{i//9+i%9}">{START[i]}</text>'
         else:
-            o+=f'<g class="nt" data-c="{i}">'
+            o+=f'<g class="nt{" big" if i in (0,8,72,80) else " big hit8" if i in (74,76) else ""}" data-c="{i}">'
             for d in NOTES[i]:
                 k=' n8' if d==8 else ''
                 if d==8 and i in (74,76): k+=' out'
@@ -78,7 +78,7 @@ def lang(l):
      d_h=seq('day.{}_title',5),d_p=seq('day.{}_text',5),lv=[t('day.'+k) for k in ('easy','medium','hard')],days=t('day.streak'),wk=[t('week.'+k) for k in ('sun','mon','tue','wed','thu','fri','sat')],
      l_h=t('library.title'),l_p=t('library.text'),st=[(t('library.'+k),t(f'library.{k}_text')) for k in steps],s_h=t('more.title'),
      **{f:tuple(t(f'more.{k}_{x}') for x in ('title','text','label')) for f,k in (('f1','one_hand'),('f2','light_dark'),('f3','expert'),('f4','widget'))},
-     ad_h=t('ad.title'),ad_p=t('ad.text'),e_h=t('end.title'),e_p=t('end.devices'),e_q=t('end.account'),
+     m_a=t('more.normal'),m_b=t('more.onehand'),appname=t('home.app'),ap=t('store.apple'),ap2=t('store.soon'),ad_h=t('ad.title'),ad_p=t('ad.text'),e_h=t('end.title'),e_p=t('end.devices'),e_q=t('end.account'),
      foot=dict(follow=t('footer.follow'),write=t('footer.write'),data=t('footer.data'),priv=t('footer.privacy'),dele=t('footer.delete')))
 EN,AR=lang('en'),lang('ar')
 
@@ -89,23 +89,31 @@ def badge(L,cls='',lazy=True):
 def still(p,cls=''): return f'<img class="still {cls}" src="/img/tori-{p}.svg" width="240" height="216" alt="" loading="lazy">'
 def perch(i,cls=''): return f'<i class="perch {cls}" id="{i}"></i>'
 FL='<path d="M13 1.5L18.5 8.5L19.5 14.5L16.5 21H7.5L4.5 15.5L6 10L8.5 13L9.5 6.5ZM12.44 10.28L14.86 13.36L15.30 16L13.98 18.86L10.02 18.86L8.70 16.44L9.36 14.02L10.46 15.34L10.90 12.48Z" fill-rule="evenodd"/>'
+FEATHER='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L9.6 6.4L7.2 16.8L17.6 14.4Z"/><path class="q" d="M3.5 20.5L20 4"/></svg>'
+WING='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V12L12 4H20L16 8H20L14 14H18L12 20Z"/></svg>'
+def app(d): return f'<div><i><svg viewBox="0 0 24 24"><path d="{d}"/></svg></i><span></span></div>'
+APPS=app('M4 7H20V18H4ZM4 7L12 13L20 7')+app('M12 4A8 8 0 1 0 12.01 4M12 8V12L15 14')
+APPS2=app('M5 9H8L10 6H14L16 9H19V18H5ZM12 11A2.6 2.6 0 1 0 12.01 11')+app('M5 12L12 5L19 12V19H5Z')+app('M8 18V7L18 5V16M8 18A2 2 0 1 1 7.9 18M18 16A2 2 0 1 1 17.9 16')+app('M5 5H19V15H12L8 19V15H5Z')+app('M6 5H18V19H6ZM9 9H15M9 13H13')
 def phone():
-    b=''.join(f'<path class="pl" d="M{40+k*20} 0V180M40 {k*20}H220" />' for k in range(1,9) if k%3)
-    k=''.join(f'<text x="{58+n%5*36}" y="{222+n//5*38}">{n+1}</text>' for n in range(9))
+    thin='<path class="pl" d="'+''.join(f'M{40+k*20} 0V180M40 {k*20}H220' for k in range(1,9) if k%3)+'"/>'
+    k=''.join(f'<text x="{58+n%5*36}" y="{366+n//5*42}">{n+1}</text>' for n in range(9))
     d=''.join(f'<text class="sm" x="{50+i%9*20}" y="{15+i//9*20}">{START[i]}</text>' for i in range(81) if START[i]!='.')
-    return f'''<svg class="phone" viewBox="0 0 260 470" aria-hidden="true"><rect class="ph" x="16" y="6" width="228" height="478" rx="26"/>
-<g class="slide"><g transform="translate(0 44)"><rect class="pw" x="40" width="180" height="180"/>{b}<path class="pk" d="M100 0V180M160 0V180M40 60H220M40 120H220"/>{d}<rect class="pw" x="40" y="194" width="180" height="76"/><path class="pl" d="M76 194V270M112 194V270M148 194V270M184 194V270M40 232H220"/>{k}</g></g><rect class="notch" x="112" y="18" width="36" height="8"/></svg>'''
+    bulb='<path class="pbulb" transform="translate(50 20) scale(1.15)" d="M7 3h10v9l-3 4h-4l-3-4zM10 19h4M10.5 22h3"/>'
+    return f'''<svg class="phone" viewBox="10 0 240 456" aria-hidden="true"><rect class="ph" x="16" y="6" width="228" height="444" rx="26"/><rect class="notch" x="112" y="18" width="36" height="8"/>
+<g transform="translate(0 42)"><g class="board"><rect class="pw nof" x="40" width="180" height="180"/>{thin}{d}<path class="pk" d="M100 0V180M160 0V180M40 60H220M40 120H220"/><rect class="pf" x="40" width="180" height="180"/></g>
+<g class="hint" transform="translate(0 0)"><g class="hin"><rect class="ph2" x="40" y="192" width="180" height="76"/><g transform="translate(0 192)">{bulb}<path class="pt" d="M96 26H204M96 42H190M96 58H160"/></g></g></g></g>
+<g class="pad"><rect class="pw nof" x="40" y="336" width="180" height="84"/><path class="pl" d="M76 336V420M112 336V420M148 336V420M184 336V420M40 378H220"/>{k}<rect class="pf" x="40" y="336" width="180" height="84"/></g></svg>'''
 def tablet():
     def side(c,x):
         o=f'<g class="{c}"><rect class="tb" width="640" height="400"/>'
-        o+='<g transform="translate(32 32) scale(.3733)"><rect class="tc" width="900" height="900"/>'+lines()
-        o+=''.join(f'<text class="{"tg" if START[i]!="." else "ta"}" x="{i%9*100+50}" y="{i//9*100+72}">{SOLVED[i]}</text>' for i in range(81))+'</g>'
-        o+='<g transform="translate(400 176)"><rect class="tc" width="208" height="192"/><path class="tl" d="M69.3 0V192M138.6 0V192M0 64H208M0 128H208"/>'+''.join(f'<text class="tk" x="{35+n%3*69.3}" y="{43+n//3*64}">{n+1}</text>' for n in range(9))+'</g>'
+        o+='<g transform="translate(32 32) scale(.3733)"><rect class="tc nof" width="900" height="900"/>'+lines()
+        o+=''.join(f'<text class="{"tg" if START[i]!="." else "ta"}" x="{i%9*100+50}" y="{i//9*100+72}">{SOLVED[i]}</text>' for i in range(81))+'<rect class="tfr" width="900" height="900"/></g>'
+        o+='<g transform="translate(400 176)"><rect class="tc" width="208" height="192"/><path class="tl" d="M69.3 0V192M138.6 0V192M0 64H208M0 128H208"/>'+''.join(f'<text class="tk" x="{35+n%3*69.3}" y="{43+n//3*64}">{n+1}</text>' for n in range(9))+'<rect class="tfr" width="208" height="192"/></g>'
         o+='<rect class="to" x="400" y="32" width="208" height="120"/><path class="tm" d="M420 62H560M420 86H588M420 110H520"/>'
         return o+'</g>'
     return f'<svg class="tab" viewBox="-14 -14 668 428" aria-hidden="true"><rect class="tf" x="-12" y="-12" width="664" height="424" rx="20"/>{side("lite",0)}{side("dark",0)}<rect class="tw" x="-4" y="0" width="8" height="400"/></svg>'
 
-V='14'
+V='15'
 def header(L,u,top='#top',other=None):
     other=other or L['other']
     return f'''<header class="nav">
@@ -116,7 +124,7 @@ def footer(L):
     F=L['foot']
     return f'''<footer>
 <div class="fl"><img src="/img/mark-onink.svg" width="44" height="44" alt=""><span>{L['name']}</span></div>
-<div><h4>{F['follow']}</h4><a href="https://x.com/torisudoku">X</a><a href="https://www.instagram.com/torisudoku/">Instagram</a></div>
+<div><h4>{F['follow']}</h4><a href="https://x.com/torisudoku">X</a><a href="https://www.instagram.com/torisudoku/">Instagram</a><a href="https://www.tiktok.com/@torisudoku">TikTok</a></div>
 <div><h4>{F['write']}</h4><a href="mailto:hello@torisudoku.com" dir="ltr">hello@torisudoku.com</a></div>
 <div><h4>{F['data']}</h4><a href="{L['base']}{L['p']}privacy/">{F['priv']}</a><a href="{L['base']}{L['p']}delete-account/">{F['dele']}</a></div>
 <p>© 2026 {L['name']}</p>
@@ -150,6 +158,8 @@ def page(L):
     empt=''.join(f'<button type="button" class="hit" tabindex="{0 if n==0 else -1}" data-c="{i}" style="--x:{i%9};--y:{i//9}" aria-label="{L["cell"].format(r=i//9+1,c=i%9+1)}"></button>' for n,i in enumerate(NOTES))
     tcaps=''.join(f'<div class="cap" data-i="{i}"><h{2 if i==0 else 3}>{h}</h{2 if i==0 else 3}><p>{p}</p></div>' for i,(h,p) in enumerate(zip(L['t_h'],L['t_p'])))
     dcaps=''.join(f'<div class="cap" data-i="{i}"><h{2 if i==0 else 3}>{h}</h{2 if i==0 else 3}><p>{p}</p></div>' for i,(h,p) in enumerate(zip(L['d_h'],L['d_p'])))
+    craft=f'<span class="craft" aria-hidden="true"><i class="fe f1">{FEATHER}</i><i class="fe f2">{FEATHER}</i><i class="fe f3">{FEATHER}</i><i class="wi">{WING}</i></span>'
+    dcaps=dcaps[:-6]+craft+'</div>'
     tow=''.join(f'<div class="tower t{i}">{perch("pt%d"%i)}<div class="db">{deco(i+1,(42,32,26)[i])}</div><div class="pillar"><b>{L["lv"][i]}</b></div></div>' for i in range(3))
     week=''.join(f'<li class="d{i} {"miss" if i==3 else "full" if i in (1,5,6) else ""}"><i></i><span>{w}</span></li>' for i,w in enumerate(L['wk']))
     cols=''.join(f'<li class="col c{i%5}" style="--i:{i}"><div class="in">{icon(i)}<h3>{a}</h3><p>{b}</p><span class="sq" aria-hidden="true">{"".join(f"<i style=--n:{n}></i>" for n in range(20))}</span></div></li>' for i,(a,b) in enumerate(L['st']))
@@ -176,7 +186,7 @@ def page(L):
 <main id="main">
 
 <section class="hero" id="top">
-<div class="say"><h1>{L['h1']}</h1><p>{L['lead']}</p><div class="dl">{b1}<span>{L['iphone']}</span></div></div>
+<div class="say"><h1>{L['h1']}</h1><p>{L['lead']}</p><div class="dl">{b1}<span class="apple"><small>{L['ap2']}</small><b dir="ltr">{L['ap']}</b></span></div></div>
 <div class="set">
 <div class="game" data-msgs="{L['msgs']}">
 {still('stand','s-hero')}
@@ -194,9 +204,9 @@ def page(L):
 </div></section>
 
 <section class="day" id="day"><div class="pin">
-<i class="night"></i><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><path d="M28 28H72V72H28ZM44 0H56V18H44ZM44 82H56V100H44ZM0 44H18V56H0ZM82 44H100V56H82Z"/><path transform="rotate(45 50 50)" d="M44 0H56V18H44ZM44 82H56V100H44ZM0 44H18V56H0ZM82 44H100V56H82Z"/></svg>
+<i class="night"></i><svg class="sun" viewBox="0 0 100 100" aria-hidden="true"><path d="M33 33H67V67H33ZM46.75 9H53.25V24H46.75ZM46.75 76H53.25V91H46.75ZM9 46.75H24V53.25H9ZM76 46.75H91V53.25H76Z"/><path transform="rotate(45 50 50)" d="M46.75 2H53.25V17H46.75ZM46.75 83H53.25V98H46.75ZM2 46.75H17V53.25H2ZM83 46.75H98V53.25H83Z"/></svg>
 <div class="world"><div class="pane sky">{still('stand','s-day')}<div class="towers">{tow}</div></div>
-<div class="pane camp"><div class="fire"><div class="seat">{still('sit-onink','s-camp')}</div><svg class="flame" viewBox="4.5 1.5 15 19.5" aria-hidden="true"><g>{FL}</g></svg><div class="num" dir="ltr"><span class="old">23</span><span class="new">24</span></div></div></div></div>
+<div class="pane camp"><div class="fire"><div class="seat">{still('sit-onink','s-camp')}</div><svg class="flame" viewBox="4.5 1.5 15 19.5" aria-hidden="true"><g>{FL}</g></svg><div class="num" dir="ltr"><span class="old">23</span><span class="new" data-n="24">24</span></div></div></div></div>
 {perch('pf')}
 <div class="ground"><div class="gin"><p class="streak">{L['days']}</p><ul class="week" aria-hidden="true">{week}</ul></div></div>
 <div class="caps stack">{dcaps}</div>
@@ -211,10 +221,10 @@ def page(L):
 <section class="small" id="more">
 <div class="sh"><h2>{L['s_h']}</h2></div>
 <div class="tiles">
-<article class="tile one">{perch('ps1')}<div class="tx"><h3>{L['f1'][0]}</h3><p>{L['f1'][1]}</p></div><button type="button" class="art" aria-label="{L['f1'][2]}" aria-pressed="false">{phone()}</button></article>
+<article class="tile one">{perch('ps1')}<div class="tx"><h3>{L['f1'][0]}</h3><p>{L['f1'][1]}</p></div><button type="button" class="art" aria-label="{L['f1'][2]}" aria-pressed="false">{phone()}<span class="modes" aria-hidden="true"><b>{L['m_a']}</b><b>{L['m_b']}</b></span></button></article>
 <article class="tile lux">{perch('ps2')}<div class="tx"><h3>{L['f2'][0]}</h3><p>{L['f2'][1]}</p></div><button type="button" class="art" aria-label="{L['f2'][2]}" aria-pressed="false">{tablet()}</button></article>
 <article class="tile exp"><div class="tx"><h3>{L['f3'][0]}</h3><p>{L['f3'][1]}</p></div><div class="paint" dir="ltr">{paint}</div></article>
-<article class="tile wid">{perch('ps3')}<div class="tx"><h3>{L['f4'][0]}</h3><p>{L['f4'][1]}</p></div><img class="wimg" src="/img/widget-{L['lang']}.webp" width="752" height="760" loading="lazy" alt="{L['f4'][2]}"></article>
+<article class="tile wid">{perch('ps3')}<div class="tx"><h3>{L['f4'][0]}</h3><p>{L['f4'][1]}</p></div><div class="home"><div class="hbar" aria-hidden="true"><span>9:41</span><i></i></div><img class="wimg" src="/img/widget-{L['lang']}.webp" width="752" height="760" loading="lazy" alt="{L['f4'][2]}"><div class="apps" aria-hidden="true">{APPS}<div class="ours"><i><img src="/img/mark.svg" width="60" height="60" alt=""></i><span>{L['appname']}</span></div>{APPS2}</div></div></article>
 </div>
 <div class="naprow"><div class="naps">{perch('pnap')}{still('sleepy','s-nap')}<h3>{L['ad_h']}</h3><p>{L['ad_p']}</p></div></div>
 </section>
@@ -222,12 +232,12 @@ def page(L):
 <section class="end" id="get">
 <h2>{L['e_h']}</h2>
 <div class="land">{perch('pe')}{still('cheer','s-end')}<div class="frame">{b2}</div></div>
-<div class="floor"><p>{L['e_p']}</p><p>{L['e_q']}</p></div>
+<div class="floor"><span class="apple"><small>{L['ap2']}</small><b dir="ltr">{L['ap']}</b></span><p>{L['e_p']}</p><p>{L['e_q']}</p></div>
 </section>
 </main>
 {footer(L)}
 <script src="/tori.js?v={V}" defer></script>
-<script>document.querySelector(".lang").addEventListener("click",function(){{try{{localStorage.setItem("tori-lang","{L['otherlang']}")}}catch(e){{}}}})</script>
+<script src="/lang.js?v={V}"></script>
 </body>
 </html>
 '''

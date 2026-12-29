@@ -250,9 +250,9 @@
   "where": "Three-a-day scene, headline 5 (the wing covers a missed day)"
  },
  "day.5_text": {
-  "en": "A wing covers it, all by itself. You earn wings by playing, three feathers each.",
-  "ar": "إذا عندك جناح، يغطّي اليوم تلقائياً. كل 3 ريشات تجمعها باللعب تعطيك جناح.",
-  "where": "Three-a-day scene, text 5"
+  "en": "Every 3 feathers you earn make a wing. The wing covers the day you missed, and your streak goes on.",
+  "ar": "كل 3 ريشات تجمعها باللعب تصير جناح. والجناح يغطّي اليوم اللي فاتك، وسلسلتك تكمّل.",
+  "where": "Three-a-day scene, text 5 (three feathers become a wing, the wing lands on the missed day)"
  },
  "day.easy": {
   "en": "Easy",
@@ -430,8 +430,8 @@
   "where": "Feature tile: one_hand, headline"
  },
  "more.one_hand_text": {
-  "en": "The board comes down to your thumb.",
-  "ar": "قرّب اللوحة من إبهامك.",
+  "en": "The board comes down to your thumb, and the hint moves up.",
+  "ar": "اللوحة تنزل قريب من إبهامك، والتلميح يطلع فوق.",
   "where": "Feature tile: one_hand, text"
  },
  "more.one_hand_label": {
@@ -485,13 +485,13 @@
   "where": "Alt text of the widget picture"
  },
  "ad.title": {
-  "en": "This is where the ad would go.",
-  "ar": "هنا مكان الإعلان",
+  "en": "Tori has no ads.",
+  "ar": "توري بدون إعلانات",
   "where": "Empty ad slot, headline (Tori sleeps on it)"
  },
  "ad.text": {
-  "en": "There isn’t one. Tori naps here instead.",
-  "ar": "توري حجزه للغفوة.",
+  "en": "One would go here. Tori sleeps here instead.",
+  "ar": "هنا كان بيصير إعلان. توري حجز المكان للغفوة.",
   "where": "Empty ad slot, text"
  },
  "end.title": {
@@ -533,5 +533,30 @@
   "en": "Delete your account",
   "ar": "حذف الحساب",
   "where": "Footer, link"
+ },
+ "store.apple": {
+  "en": "App Store",
+  "ar": "App Store",
+  "where": "Beside the Google Play badge, not a link yet"
+ },
+ "store.soon": {
+  "en": "Coming soon",
+  "ar": "قريباً",
+  "where": "Small line in the App Store box"
+ },
+ "more.normal": {
+  "en": "Normal",
+  "ar": "عادي",
+  "where": "One-hand tile: the switch under the phone, first choice"
+ },
+ "more.onehand": {
+  "en": "One hand",
+  "ar": "يد وحدة",
+  "where": "One-hand tile: the switch under the phone, second choice"
+ },
+ "home.app": {
+  "en": "Tori",
+  "ar": "توري",
+  "where": "Name under the app icon on the drawn home screen"
  }
 }
