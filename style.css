@@ -46,7 +46,7 @@ h1{font-size:clamp(44px,5.75vw,108px);line-height:.98;letter-spacing:-.045em}
 .say p{font-size:clamp(17px,1.45vw,23px);margin-top:clamp(14px,2.6vh,30px);max-width:27em;font-weight:600;line-height:1.45}
 [lang=ar] .say p{line-height:1.75}
 .dl{display:flex;flex-wrap:wrap;align-items:center;gap:20px 22px;margin-top:clamp(20px,4vh,44px);font-weight:600;font-size:16px}
-.badge{display:block;width:clamp(180px,16vw,236px)}.badge img{width:100%;height:auto}
+:root{--bw:clamp(180px,16vw,236px)}.badge{display:block;width:var(--bw)}.badge img{width:100%;height:auto}
 .set{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 16px clamp(18px,4vh,44px)}
 .game{--b:min(48svh,37vw,600px);position:relative;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--b)*.46)}
 .box{position:relative;width:var(--b);height:var(--b)}
@@ -314,7 +314,7 @@ html:not(.live) .in{height:100%}
  .say{border-inline-end:0;border-bottom:3px solid var(--ink);padding-block:clamp(20px,3.4vh,44px)}
  h1{font-size:clamp(40px,12.4vw,104px)}[lang=ar] h1{font-size:clamp(34px,10vw,84px);line-height:1.34}
  .say p{margin-top:12px}
- .dl{margin-top:16px}.badge{width:172px}
+ .dl{margin-top:16px}:root{--bw:172px}
  .game{--b:min(30svh,72vw)}.dl{flex-wrap:nowrap;gap:15px;font-size:14px}.line{margin:8px 0}.set{padding-bottom:16px}.key{width:66px;font-size:27px}
  .teach .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:clamp(16px,2.6svh,26px) 0;padding-block:8px 24px;align-items:stretch}
  .live .teach .caps{display:flex;flex-direction:column}.live .teach .stack{flex:1;align-items:center}
@@ -339,7 +339,7 @@ html:not(.live) .in{height:100%}
  :root{--nav:48px;--h:30px}
  [lang=ar]{--h:27px}
  .get{padding:0 14px}
- h1{font-size:42px}[lang=ar] h1{font-size:34px}.say p{font-size:15px;margin-top:8px}.dl{margin-top:12px}.badge{width:150px}.dl span{font-size:14px}
+ h1{font-size:42px}[lang=ar] h1{font-size:34px}.say p{font-size:15px;margin-top:8px}.dl{margin-top:12px}:root{--bw:150px}.dl span{font-size:14px}
  .game{--b:min(56svh,30vw);flex-direction:row;gap:22px;align-items:center}.play{width:150px}.keys{gap:8px}.key{width:46px;font-size:24px;border-width:3px}.line{font-size:15px;min-height:3.4em}
  .teach .cap :is(h2,h3){font-size:40px}[lang=ar] .teach .cap :is(h2,h3){font-size:34px}
  .bw{--b:calc(100svh - var(--nav) - 62px);--tz:46px}.teach .pin{padding-block:8px}
@@ -351,7 +351,7 @@ html:not(.live) .in{height:100%}
  .day{--nf:50svh}
 }
 @media (max-height:720px) and (max-width:480px) and (orientation:portrait){
- .say{padding-block:14px}h1,[lang=ar] h1{font-size:10.4vw}.say p{font-size:15px;margin-top:6px}.dl{margin-top:10px}.badge{width:150px}
+ .say{padding-block:14px}h1,[lang=ar] h1{font-size:10.4vw}.say p{font-size:15px;margin-top:6px}.dl{margin-top:10px}:root{--bw:150px}
  .game{--b:min(27svh,72vw)}.key{width:58px;font-size:23px}.line{margin:4px 0;font-size:16px}
  .bw{--b:min(calc(100vw - 14px),46svh);--tz:60px}.live .bars{margin-bottom:10px}.teach .pin{padding-block:2px 22px}.teach .cap p,[lang=ar] .teach .cap p{font-size:16px}.teach .cap h2,.teach .cap h3,[lang=ar] .teach .cap :is(h2,h3){font-size:27px}
 }
@@ -403,3 +403,12 @@ html:not(.live) .craft svg{stroke:var(--ink)}html:not(.live) .craft .wi svg{stro
 .live .cracked .num{clip-path:none}.live .cracked .num .old{visibility:hidden}.live .cracked .num .new{color:transparent}.live .cracked .num .new::before,.live .cracked .num .new::after{visibility:visible}
 .live .apart .num .new::before{transform:rotate(-5deg) translate(-3%,3%)}.live .apart .num .new::after{transform:rotate(6deg) translate(4%,5%)}
 .live .apart .flame g{transform:scale(.42)}.live .apart .flame{fill:#A8A59E;transition:fill .3s}.live .flame{transition:fill .3s}
+/* the wing's two lines share one place: the second takes over when the wing lands */
+.live .cap .p1,.live .cap .p2{transition:opacity .25s}.live .cap .p2{opacity:0}.live .capp{display:grid}.live .capp p{grid-area:1/1;text-wrap:balance}
+.live .winged .p1{opacity:0}.live .winged .p2{opacity:1}
+/* both stores, one size */
+.dl .apple{width:var(--bw);aspect-ratio:1128/336;min-width:0;min-height:0;padding:0 6px}.dl .badge{flex:none}
+.modes{display:flex;flex-wrap:wrap}.modes b{flex:1 0 auto}.modes b{white-space:nowrap;padding-inline:12px}
+@media (min-width:821px){.modes b{font-size:14px;padding-inline:9px}}@media (max-width:480px){.modes b{padding-inline:8px;font-size:14.5px}}
+@media (max-width:360px){:root{--bw:142px}.dl{gap:12px}}
+@media (max-height:480px) and (orientation:landscape){:root{--bw:134px}.dl{gap:12px;flex-wrap:nowrap}.modes b{font-size:13px;padding-inline:7px}}

@@ -291,9 +291,9 @@ const day = new Scene('#day', q => {
   const p = old(q);
   dcap(p < .2 ? 0 : p < .41 ? 1 : p < .616 ? 2 : p < .775 && innerHeight < 500 ? -1 : p < .88 ? 3 : 4);
   [[.01, .18], [.23, .39], [.45, .6]].forEach(([a, b], i) => { const n = Math.floor(seg(p, a, b) * (tows[i].length + .01)); if (tows[i].n !== n) { tows[i].n = n; tows[i].forEach((d, k) => flag(d, 'is', k < n)); } });
-  const tall = innerHeight > innerWidth, t = seg(p, 0, tall ? .36 : .62), sz = sunSz, H = day.h - $('.ground').offsetHeight, W = day.w - sz; // tall screens: the sun runs one tower ahead of Tori, so they never overlap
+  const tall = innerHeight > innerWidth, t = seg(p, 0, tall ? .36 : .42), sz = sunSz, H = day.h - $('.ground').offsetHeight, W = day.w - sz; // the sun runs one tower ahead of Tori, so they never overlap
   // half a circle: up from behind the ground, over the top, down behind it again
-  const an = Math.PI * t, x = lerp(tall ? .3 : innerHeight < 500 ? .43 : .33, tall ? 1.04 : .97, (1 - Math.cos(an)) / 2) * W, top = tall ? Math.max(0, H - sz - capBase) : H - sz * 1.12; // wide screens: over the skyline, clear of the words
+  const an = Math.PI * t, x = lerp(tall ? .3 : .42, tall ? 1.04 : 1, (1 - Math.cos(an)) / 2) * W, top = tall ? Math.max(0, H - sz - capBase) : H - sz * 1.12; // wide screens: over the skyline, clear of the words
   const y = sz * 1.12 - Math.sin(an) * (top + sz * 1.12);
   sun.style.transform = `translate(${f2(D > 0 ? x : W - x)}px,${f2(y)}px)`; sun.style.visibility = p > .66 ? 'hidden' : '';
   dark = ease(seg(p, .6, .665)); night.style.transform = `scaleY(${dark.toFixed(4)})`; flag(dpin, 'dusk', dark > .9);

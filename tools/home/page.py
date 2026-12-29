@@ -75,7 +75,7 @@ def lang(l):
      font='readex' if ar else 'onest',hl=l,base='https://torisudoku.com/',p='ar/' if ar else '',name=t('brand.name'),title=t('meta.title'),desc=t('meta.description'),
      skip=t('nav.skip'),home=t('nav.home'),get=t('nav.get'),h1=t('hero.title'),lead=t('hero.lead'),iphone=t('hero.iphone'),badge=t('badge.alt'),q=t('game.q'),digits=t('hero.keys_label'),
      msgs=html.escape(json.dumps(m,ensure_ascii=False),quote=True),t_h=seq('teach.{}_title',6),t_p=seq('teach.{}_text',6),steps=seq('teach.bar_{}',3),boardlabel=t('teach.board_label'),cell=t('teach.cell_label'),
-     d_h=seq('day.{}_title',5),d_p=seq('day.{}_text',5),lv=[t('day.'+k) for k in ('easy','medium','hard')],days=t('day.streak'),wk=[t('week.'+k) for k in ('sun','mon','tue','wed','thu','fri','sat')],
+     d_h=seq('day.{}_title',5),d_p=seq('day.{}_text',5),d_p2=t('day.5_text2'),lv=[t('day.'+k) for k in ('easy','medium','hard')],days=t('day.streak'),wk=[t('week.'+k) for k in ('sun','mon','tue','wed','thu','fri','sat')],
      l_h=t('library.title'),l_p=t('library.text'),st=[(t('library.'+k),t(f'library.{k}_text')) for k in steps],s_h=t('more.title'),
      **{f:tuple(t(f'more.{k}_{x}') for x in ('title','text','label')) for f,k in (('f1','one_hand'),('f2','light_dark'),('f3','expert'),('f4','widget'))},
      m_a=t('more.normal'),m_b=t('more.onehand'),appname=t('home.app'),ap=t('store.apple'),ap2=t('store.soon'),ad_h=t('ad.title'),ad_p=t('ad.text'),e_h=t('end.title'),e_p=t('end.devices'),e_q=t('end.account'),
@@ -159,7 +159,7 @@ def page(L):
     tcaps=''.join(f'<div class="cap" data-i="{i}"><h{2 if i==0 else 3}>{h}</h{2 if i==0 else 3}><p>{p}</p></div>' for i,(h,p) in enumerate(zip(L['t_h'],L['t_p'])))
     dcaps=''.join(f'<div class="cap" data-i="{i}"><h{2 if i==0 else 3}>{h}</h{2 if i==0 else 3}><p>{p}</p></div>' for i,(h,p) in enumerate(zip(L['d_h'],L['d_p'])))
     craft=f'<span class="craft" aria-hidden="true"><i class="fe f1">{FEATHER}</i><i class="fe f2">{FEATHER}</i><i class="fe f3">{FEATHER}</i><i class="wi">{WING}</i></span>'
-    dcaps=dcaps[:-6]+craft+'</div>'
+    assert dcaps.endswith('</p></div>'); dcaps=dcaps[:-6].rsplit('<p>',1); dcaps=dcaps[0]+'<div class="capp"><p class="p1">'+dcaps[1]+'<p class="p2">'+L['d_p2']+'</p></div>'+craft+'</div>'
     tow=''.join(f'<div class="tower t{i}">{perch("pt%d"%i)}<div class="db">{deco(i+1,(42,32,26)[i])}</div><div class="pillar"><b>{L["lv"][i]}</b></div></div>' for i in range(3))
     week=''.join(f'<li class="d{i} {"miss" if i==3 else "full" if i in (1,5,6) else ""}"><i></i><span>{w}</span></li>' for i,w in enumerate(L['wk']))
     cols=''.join(f'<li class="col c{i%5}" style="--i:{i}"><div class="in">{icon(i)}<h3>{a}</h3><p>{b}</p><span class="sq" aria-hidden="true">{"".join(f"<i style=--n:{n}></i>" for n in range(20))}</span></div></li>' for i,(a,b) in enumerate(L['st']))

@@ -245,13 +245,13 @@
   "where": "Three-a-day scene, text 4"
  },
  "day.5_title": {
-  "en": "Missed a day?",
-  "ar": "فاتك يوم؟",
+  "en": "Miss a day, risk a streak.",
+  "ar": "فاتك يوم؟ سلسلتك بخطر",
   "where": "Three-a-day scene, headline 5 (the wing covers a missed day)"
  },
  "day.5_text": {
-  "en": "Every 3 feathers you earn make a wing. The wing covers the day you missed, and your streak goes on.",
-  "ar": "كل 3 ريشات تجمعها باللعب تصير جناح. والجناح يغطّي اليوم اللي فاتك، وسلسلتك تكمّل.",
+  "en": "Earn feathers by playing. 3 make a wing.",
+  "ar": "من اللعب تجمع ريش. كل 3 ريشات تعطيك جناح.",
   "where": "Three-a-day scene, text 5 (three feathers become a wing, the wing lands on the missed day)"
  },
  "day.easy": {
@@ -425,13 +425,13 @@
   "where": "Headline above the smaller features"
  },
  "more.one_hand_title": {
-  "en": "One hand is enough.",
+  "en": "One-handed mode.",
   "ar": "يد وحدة تكفي",
   "where": "Feature tile: one_hand, headline"
  },
  "more.one_hand_text": {
-  "en": "The board comes down to your thumb, and the hint moves up.",
-  "ar": "اللوحة تنزل قريب من إبهامك، والتلميح يطلع فوق.",
+  "en": "Board near your thumb. Digits stay below.",
+  "ar": "اللوحة أقرب لإبهامك، والأرقام تبقى تحت.",
   "where": "Feature tile: one_hand, text"
  },
  "more.one_hand_label": {
@@ -470,13 +470,13 @@
   "where": "Screen reader label of a paintable cell"
  },
  "more.widget_title": {
-  "en": "Your streak, on your home screen.",
-  "ar": "سلسلتك على شاشة جوالك",
+  "en": "On your home screen.",
+  "ar": "على الشاشة الرئيسية",
   "where": "Feature tile: widget, headline"
  },
  "more.widget_text": {
-  "en": "Today’s three are one tap away.",
-  "ar": "شوف سلسلتك على الشاشة الرئيسية، وافتح أي لغز من ألغاز اليوم بلمسة.",
+  "en": "See your streak and daily puzzles without opening Tori.",
+  "ar": "سلسلتك وألغاز اليوم بدون ما تفتح التطبيق.",
   "where": "Feature tile: widget, text"
  },
  "more.widget_label": {
@@ -485,13 +485,13 @@
   "where": "Alt text of the widget picture"
  },
  "ad.title": {
-  "en": "Tori has no ads.",
-  "ar": "توري بدون إعلانات",
+  "en": "No ads in the app.",
+  "ar": "التطبيق بدون إعلانات",
   "where": "Empty ad slot, headline (Tori sleeps on it)"
  },
  "ad.text": {
-  "en": "One would go here. Tori sleeps here instead.",
-  "ar": "هنا كان بيصير إعلان. توري حجز المكان للغفوة.",
+  "en": "Tori took the ad spot for a nap.",
+  "ar": "توري أخذ مكان الإعلان وغفا.",
   "where": "Empty ad slot, text"
  },
  "end.title": {
@@ -540,17 +540,17 @@
   "where": "Beside the Google Play badge, not a link yet"
  },
  "store.soon": {
-  "en": "Coming soon",
-  "ar": "قريباً",
+  "en": "iPhone soon",
+  "ar": "الآيفون قريب",
   "where": "Small line in the App Store box"
  },
  "more.normal": {
-  "en": "Normal",
-  "ar": "عادي",
+  "en": "Standard layout",
+  "ar": "الوضع العادي",
   "where": "One-hand tile: the switch under the phone, first choice"
  },
  "more.onehand": {
-  "en": "One hand",
+  "en": "One-handed",
   "ar": "يد وحدة",
   "where": "One-hand tile: the switch under the phone, second choice"
  },
@@ -558,5 +558,9 @@
   "en": "Tori",
   "ar": "توري",
   "where": "Name under the app icon on the drawn home screen"
+ },
+ "day.5_text2": {
+  "en": "A wing covered the day. Your streak is safe.",
+  "ar": "الجناح غطّى اليوم تلقائياً. سلسلتك مستمرة."
  }
 }
