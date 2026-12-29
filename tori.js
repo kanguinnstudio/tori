@@ -181,7 +181,7 @@ const ROUNDS = [ // real boxes; each has one digit missing
   { b: [6, 3, 7, 8, 4, 5, 9, 2, 1], gap: 6, k: [3, 8, 9] }, { b: [1, 6, 9, 7, 5, 3, 2, 8, 4], gap: 1, k: [5, 6, 2] }];
 const game = $('.game'), MSG = JSON.parse(game.dataset.msgs), box = $('.cells'), cells = $$('.c', box), keys = $$('.key'), line = $('.line');
 cells.forEach((c, i) => c.style.setProperty('--n', i));
-const say = (k, d) => { const m = Array.isArray(MSG[k]) ? MSG[k][G.solved % MSG[k].length] : MSG[k]; line.textContent = m.replace('{d}', d); line.style.fontSize = innerWidth < 600 && line.textContent.length > 40 ? '13.5px' : ''; }; // the long line stays on one row
+const say = (k, d) => { const m = Array.isArray(MSG[k]) ? MSG[k][G.solved % MSG[k].length] : MSG[k]; line.textContent = m.replace('{d}', d); line.style.fontSize = innerWidth < 600 && line.textContent.length > 40 ? (innerWidth < 380 ? '12px' : '13.5px') : ''; }; // the long line stays on one row
 const here = () => live && cur && cur.host.id === 'ph';
 function deal(n) {
   const r = ROUNDS[G.n = n % ROUNDS.length]; box.classList.remove('win'); box.classList.add('deal'); setTimeout(() => box.classList.remove('deal'), 700);

@@ -313,7 +313,7 @@ html:not(.live) .in{height:100%}
  .teach .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:clamp(16px,2.6svh,26px) 0;padding-block:8px 24px;align-items:stretch}
  .live .teach .caps{display:flex;flex-direction:column}.live .teach .stack{flex:1;align-items:center}
  .bw{--b:min(calc(100vw - 14px),52svh);--tz:min(96px,11svh);order:-1;justify-self:center;margin-inline:-20px}
- .live .bars{margin-bottom:16px;max-width:none}.live .peek{top:calc(100% + 2px);font-size:16px}
+ .live .bars{margin-bottom:16px;max-width:none}
  .cap h2,.cap h3,.teach .cap h2,.teach .cap h3,[lang=ar] .teach .cap :is(h2,h3){font-size:clamp(25px,min(7.6vw,4.4svh),54px)}.teach .cap p{margin-top:.45em;font-size:clamp(16px,min(5.1vw,2.7svh),28px);line-height:1.42;max-width:none}[lang=ar] .teach .cap p{font-size:clamp(15px,min(4.3vw,2.1svh),23px);line-height:1.55}
  .live .lib{--W:43vw;--x0:20vw;--base:52svh;--H:7.5svh}.live .lh{max-width:none;padding-top:24px}
  .day{--gr:17svh;--u:8svh}
@@ -332,16 +332,16 @@ html:not(.live) .in{height:100%}
 @media (max-height:480px) and (orientation:landscape){
  :root{--nav:48px;--h:30px}
  [lang=ar]{--h:27px}
- .get{padding:6px 14px}
+ .get{padding:0 14px}
  h1{font-size:42px}[lang=ar] h1{font-size:34px}.say p{font-size:15px;margin-top:8px}.dl{margin-top:12px}.badge{width:150px}.dl span{font-size:14px}
  .game{--b:min(56svh,30vw);flex-direction:row;gap:22px;align-items:center}.play{width:150px}.keys{gap:8px}.key{width:46px;font-size:24px;border-width:3px}.line{font-size:15px;min-height:3.4em}
  .teach .cap :is(h2,h3){font-size:40px}[lang=ar] .teach .cap :is(h2,h3){font-size:34px}
  .bw{--b:calc(100svh - var(--nav) - 62px);--tz:46px}.teach .pin{padding-block:8px}
- .live .bars{margin-bottom:12px}.cap p{font-size:15px;margin-top:.5em}.teach .cap p{font-size:18px}.live .peek{top:calc(100% + 4px);font-size:15px}
+ .live .bars{margin-bottom:12px}.cap p{font-size:15px;margin-top:.5em}.teach .cap p{font-size:18px}
  .day{--gr:19svh;--u:7svh}.live .day .cap :is(h2,h3){font-size:34px;max-width:8em}[lang=ar].live .day .cap :is(h2,h3){font-size:28px}.live .day .caps{top:12px}.live .day .cap p{max-width:19em}
  .gin{padding-block:6px}.week{--w:22px}.week li{gap:2px;font-size:12px}.streak{font-size:19px}
  .lh p{font-size:15px;margin-top:.4em;max-width:23em}.lh h2,.sh h2,.end h2{font-size:36px}[lang=ar] :is(.lh,.sh,.end) h2{font-size:30px}.live .lh{padding-top:14px;max-width:46vw}
- .live .lib{--W:210px;--base:60svh;--x0:calc(60vw - 105px)}.land{width:290px;padding-top:112px}#pe{--s:92px;top:20px}.end{padding-top:22px}
+ .live .lib{--W:210px;--base:54svh;--x0:calc(60vw - 105px)}.land{width:290px;padding-top:112px}#pe{--s:92px;top:20px}.end{padding-top:22px}
  .day{--nf:50svh}
 }
 @media (max-height:720px) and (max-width:480px) and (orientation:portrait){
@@ -362,3 +362,13 @@ html:not(.live) .in{height:100%}
 .doc h2{font-size:clamp(21px,2.2vw,26px);margin:1.7em 0 .4em}.doc p{margin:0 0 1em}.doc ul,.doc ol{margin:0 0 1em;padding-inline-start:1.3em}.doc ul{list-style:square}.doc ol{list-style:decimal}.doc li{margin:.35em 0}
 .doc a{color:var(--ort);text-decoration:underline;text-underline-offset:.18em}.doc .mute{color:var(--mute)}.doc hr{border:0;border-top:3px solid var(--ink);margin:56px 0}
 .doc [lang=ar]{font-family:Readex,sans-serif;letter-spacing:0}.doc [lang=ar] h1,.doc [lang=ar] h2{letter-spacing:0;line-height:1.4}
+
+/* final review, 29 Dec 2026 */
+.get{display:inline-flex;align-items:center;min-height:44px;padding-block:0}.logo{min-height:44px}footer a{padding:10px 0}footer h4{margin-bottom:2px}
+[lang=ar] footer a[dir=ltr]{text-align:right}
+/* on phones the answer to a tapped cell takes the place of the three labels, never the space under the words */
+@media (max-width:820px) and (orientation:portrait),(max-height:480px) and (orientation:landscape){
+ .live .peek{top:8px;font-size:15.5px;line-height:30px;min-height:38px;white-space:nowrap}.live .peek:not(:empty){background:var(--ink)}
+}
+@media (max-height:480px) and (orientation:landscape){.key{height:44px}}
+@media (max-width:379px){.line{font-size:15px}}

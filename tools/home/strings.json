@@ -460,7 +460,7 @@
   "where": "Feature tile: expert, headline"
  },
  "more.expert_text": {
-  "en": "Paint the cells, keep corner notes, and get hints that only name the technique. Tap to paint.",
+  "en": "Paint the cells, keep corner notes, and get hints that only name the technique and where it is. Tap to paint.",
   "ar": "لوّن الخانات واكتب ملاحظات في الزوايا. التلميح يكتفي باسم التقنية ومكانها. اضغط على خانة ولوّنها.",
   "where": "Feature tile: expert, text"
  },
