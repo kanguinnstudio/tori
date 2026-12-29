@@ -233,7 +233,7 @@ if (!live) return;
 
 /* ---------- scenes ---------- */
 build();
-new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); setTimeout(() => e.target.click(), 500); } }), { threshold: .75 }).observe(oneArt);
+new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); setTimeout(() => { if (oneArt.getAttribute('aria-pressed') !== 'true') oneArt.click(); }, 1600); } }), { threshold: .75 }).observe(oneArt);
 new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); setTimeout(() => { luxArt.dataset.v = 2; setTimeout(() => { if (luxArt.dataset.v === '2') delete luxArt.dataset.v; }, 1500); }, 600); } }), { threshold: .8 }).observe(luxArt);
 const flag = (n, c, v) => { if (n.classList.contains(c) !== !!v) n.classList.toggle(c, !!v); };
 function caps(sec) { const L = $$('.cap', sec); let was = -1; return i => { if (i === was) return; was = i; L.forEach((c, k) => { flag(c, 'is', k === i); flag(c, 'was', k < i); }); }; }
@@ -286,14 +286,14 @@ const walkT = p => ease(seg(old(p), .69, .785));
 const stroll = add => { const ph = stride / (8 * T.size / 34) * Math.PI, w = (p, i) => { add[i + 'dx'] = -4 * Math.cos(p); add[i + 'dy'] = -Math.max(0, -Math.sin(p)) * 3.6; }; if (old(day.p) > .691 && old(day.p) < .784) { w(ph, 'a'); w(ph + Math.PI, 'b'); add.by = -Math.abs(Math.sin(ph)) * 1.3; } T.face = -D; };
 const dcap = caps($('.day')), dpin = $('.day .pin'), sun = $('.sun'), night = $('.night'), pfEl = $('#pf'), seat = $('.seat'), camp = $('.camp'), world = $('.world'), tows = $$('.tower').map(t => { const a = $$('.a', t); return a; });
 const craft = $('.craft'), fes = $$('.fe', craft), wi = $('.wi', craft), missI = $('.week .miss i');
-let dark = 0, sunSz = 200, capBase = 260, wx = [0, 0], stride = 0;
+let dark = 0, sunSz = 200, sunX = .5, capBase = 260, wx = [0, 0], stride = 0;
 const day = new Scene('#day', q => {
   const p = old(q);
   dcap(p < .2 ? 0 : p < .41 ? 1 : p < .616 ? 2 : p < .775 && innerHeight < 500 ? -1 : p < .88 ? 3 : 4);
   [[.01, .18], [.23, .39], [.45, .6]].forEach(([a, b], i) => { const n = Math.floor(seg(p, a, b) * (tows[i].length + .01)); if (tows[i].n !== n) { tows[i].n = n; tows[i].forEach((d, k) => flag(d, 'is', k < n)); } });
-  const tall = innerHeight > innerWidth, t = seg(p, 0, tall ? .36 : .42), sz = sunSz, H = day.h - $('.ground').offsetHeight, W = day.w - sz; // the sun runs one tower ahead of Tori, so they never overlap
+  const tall = innerHeight > innerWidth, t = seg(p, 0, tall ? .36 : .34), sz = sunSz, H = day.h - $('.ground').offsetHeight, W = day.w - sz; // the sun runs one tower ahead of Tori, so they never overlap
   // half a circle: up from behind the ground, over the top, down behind it again
-  const an = Math.PI * t, x = lerp(tall ? .3 : .42, tall ? 1.04 : 1, (1 - Math.cos(an)) / 2) * W, top = tall ? Math.max(0, H - sz - capBase) : H - sz * 1.12; // wide screens: over the skyline, clear of the words
+  const an = Math.PI * t, x = lerp(tall ? .3 : sunX, tall ? 1.04 : 1, (1 - Math.cos(an)) / 2) * W, top = tall ? Math.max(0, H - sz - capBase) : H - sz * 1.12; // wide screens: over the skyline, clear of the words
   const y = sz * 1.12 - Math.sin(an) * (top + sz * 1.12);
   sun.style.transform = `translate(${f2(D > 0 ? x : W - x)}px,${f2(y)}px)`; sun.style.visibility = p > .66 ? 'hidden' : '';
   dark = ease(seg(p, .6, .665)); night.style.transform = `scaleY(${dark.toFixed(4)})`; flag(dpin, 'dusk', dark > .9);
@@ -317,6 +317,7 @@ function plan() {
   navH = $('.nav').offsetHeight; scenes.forEach(s => s.measure()); cc = tb.offsetWidth / 9; LW = cols[0].offsetWidth - 1; LH = innerHeight * parseFloat(getComputedStyle(cols[0].closest('.lib')).getPropertyValue('--H')) / 100;
   capBase = $('.day .caps').offsetTop + Math.max(...$$('.day .cap').slice(0, 3).map(c => c.offsetHeight)) + 18;
   sunSz = parseFloat(getComputedStyle(sun).width) || 200;
+  { const r = $('.day .tower').getBoundingClientRect(), s0 = $('.sky').getBoundingClientRect(), e = D > 0 ? r.right - s0.left : s0.right - r.left; sunX = clamp(e / Math.max(1, day.w - sunSz), .3, .8); } // it starts just past the first tower
   { const mid = n => { const r = n.getBoundingClientRect(); return r.left + r.width / 2; }, pane0 = $('.sky').getBoundingClientRect().left, camp0 = camp.getBoundingClientRect().left; wx = [mid($('.t2')) - pane0, mid(seat) - camp0]; day.p = null; }
   const vh = innerHeight, wide = innerWidth > 820, C = (y, id, o = {}) => ({ y, host: $('#' + id), tone: 'ink', pose: 'stand', ...o });
   const docY = id => base($('#' + id)).y + scrollY;

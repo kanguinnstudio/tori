@@ -105,15 +105,15 @@ def phone():
 <g class="pad"><rect class="pw nof" x="40" y="336" width="180" height="84"/><path class="pl" d="M76 336V420M112 336V420M148 336V420M184 336V420M40 378H220"/>{k}<rect class="pf" x="40" y="336" width="180" height="84"/></g></svg>'''
 def tablet():
     def side(c,x):
-        o=f'<g class="{c}"><rect class="tb" width="640" height="400"/>'
+        o=f'<g class="{c}"><rect class="tb" width="640" height="400" rx="9"/>'
         o+='<g transform="translate(32 32) scale(.3733)"><rect class="tc nof" width="900" height="900"/>'+lines()
         o+=''.join(f'<text class="{"tg" if START[i]!="." else "ta"}" x="{i%9*100+50}" y="{i//9*100+72}">{SOLVED[i]}</text>' for i in range(81))+'<rect class="tfr" width="900" height="900"/></g>'
-        o+='<g transform="translate(400 176)"><rect class="tc" width="208" height="192"/><path class="tl" d="M69.3 0V192M138.6 0V192M0 64H208M0 128H208"/>'+''.join(f'<text class="tk" x="{35+n%3*69.3}" y="{43+n//3*64}">{n+1}</text>' for n in range(9))+'<rect class="tfr" width="208" height="192"/></g>'
+        o+='<g transform="translate(400 176)"><rect class="tc nof" width="208" height="192"/><path class="tl" d="M69.3 0V192M138.6 0V192M0 64H208M0 128H208"/>'+''.join(f'<text class="tk" x="{35+n%3*69.3}" y="{43+n//3*64}">{n+1}</text>' for n in range(9))+'<rect class="tfr tfp" width="208" height="192"/></g>'
         o+='<rect class="to" x="400" y="32" width="208" height="120"/><path class="tm" d="M420 62H560M420 86H588M420 110H520"/>'
         return o+'</g>'
     return f'<svg class="tab" viewBox="-14 -14 668 428" aria-hidden="true"><rect class="tf" x="-12" y="-12" width="664" height="424" rx="20"/>{side("lite",0)}{side("dark",0)}<rect class="tw" x="-4" y="0" width="8" height="400"/></svg>'
 
-V='15'
+V='16'
 def header(L,u,top='#top',other=None):
     other=other or L['other']
     return f'''<header class="nav">
@@ -231,8 +231,8 @@ def page(L):
 
 <section class="end" id="get">
 <h2>{L['e_h']}</h2>
-<div class="land">{perch('pe')}{still('cheer','s-end')}<div class="frame">{b2}</div></div>
-<div class="floor"><span class="apple"><small>{L['ap2']}</small><b dir="ltr">{L['ap']}</b></span><p>{L['e_p']}</p><p>{L['e_q']}</p></div>
+<div class="land">{perch('pe')}{still('cheer','s-end')}<div class="frame">{b2}<span class="apple"><small>{L['ap2']}</small><b dir="ltr">{L['ap']}</b></span></div></div>
+<div class="floor"><p>{L['e_p']}</p><p>{L['e_q']}</p></div>
 </section>
 </main>
 {footer(L)}
