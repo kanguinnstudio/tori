@@ -4,8 +4,12 @@ import { icon } from './icons.js';
 import { save } from './store.js';
 function sheet(cls, html) {
   const d = document.createElement('dialog'); d.className = cls; d.dir = ar ? 'rtl' : 'ltr'; d.innerHTML = html; document.body.append(d);
-  d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.tabIndex = -1; d.showModal(); if (cls !== 'ask') d.focus(); return d;
+  d.addEventListener('close', () => d.remove()); d.addEventListener('click', e => { if (e.target === d) d.close(); }); d.tabIndex = -1; d.setAttribute('aria-label', d.querySelector('h2')?.textContent || ''); d.showModal(); if (cls !== 'ask') d.focus(); return d;
 }
+/** the page's name takes the focus when the page changes, so the keyboard and a screen reader start there */
+export function toTitle(root) { const h = root.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+/** redraws a page without dropping that focus */
+export function redraw(root, f) { const at = root.querySelector('h1'), was = at && at === document.activeElement; f(); if (was) toTitle(root); }
 /** a question with one way on and one way back */
 export function ask(title, sub, yes, no = t('cancel')) {
   return new Promise(r => { const d = sheet('ask', `<h2>${esc(title)}</h2><p>${esc(sub)}</p><div class="bt"><button class="btn" value="">${esc(no)}</button><button class="btn ink" value="1">${esc(yes)}</button></div>`);
@@ -31,7 +35,7 @@ export function keysSheet() {
 ${g('g_write', [['1 – 9', 'k_digit'], [`${SH} + 1 – 9`, 'k_corner'], [chrome ? `${C} + 1 – 9` : 'C then 1 – 9', 'k_centre'], [chrome && !mac ? `${C} + ${SH} + 1 – 9` : 'V then 1 – 9', 'k_colour'], [`${mac ? '⌫' : 'Backspace'} | 0`, 'k_erase'], [`${C} + Z | ${C} + ${mac ? SH + ' + Z' : 'Y'}`, 'k_undo']])}
 ${g('g_move', [['↑ ↓ ← → | W A S D', 'k_move'], [`${SH} + ↑ ↓ ← →`, 'k_many'], [`${C} + click`, 'k_add'], ['dblclick', 'k_same'], [`${C} + A | ${C} + ${SH} + A`, 'k_all']])}
 ${g('g_tools', [['Z X C V', 'k_tools'], [mac ? 'Space | PageUp' : `Space | ${C} + Space`, 'k_next'], ['H', 'k_hint'], ['Enter', 'k_enter'], ['P', 'pause'], ['?', 'k_list'], ['Esc', 'k_esc']])}</div>`);
-  d.querySelector('.ib').onclick = () => d.close(); d.addEventListener('keydown', e => { if (e.key === '?') { e.preventDefault(); d.close(); } });
+  d.querySelector('.ib').onclick = () => d.close(); d.addEventListener('keydown', e => { if (e.key === '?') { e.preventDefault(); e.stopPropagation(); d.close(); } });
 }
 /** days as squares (App.kt WeekDay): played = ink, all three = ink with an orange centre, rested = the feather, today open = an outline */
 export const dayMark = s => s === 'rested' ? icon('feather', 22) : `<i class="dm ${s}"></i>`;

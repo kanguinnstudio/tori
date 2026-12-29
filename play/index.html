@@ -9,15 +9,15 @@
 <meta name="theme-color" content="#F4F3EF">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/onest-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="js/engine.js">
+<link rel="modulepreload" href="js/bird.js"><link rel="modulepreload" href="js/board.js"><link rel="modulepreload" href="js/cloud.js"><link rel="modulepreload" href="js/config.js"><link rel="modulepreload" href="js/counts.js"><link rel="modulepreload" href="js/engine.js"><link rel="modulepreload" href="js/howto.js"><link rel="modulepreload" href="js/icons.js"><link rel="modulepreload" href="js/library.js"><link rel="modulepreload" href="js/main.js"><link rel="modulepreload" href="js/parts.js"><link rel="modulepreload" href="js/play.js"><link rel="modulepreload" href="js/settings.js"><link rel="modulepreload" href="js/store.js"><link rel="modulepreload" href="js/today.js"><link rel="modulepreload" href="js/words.js"><link rel="modulepreload" href="js/you.js">
 <link rel="stylesheet" href="play.css">
-<script>try{var s=JSON.parse(localStorage.getItem('tori-save')||'{}'),h=document.documentElement,p=(s.settings||{}).theme||'light';if(p=='dark'||p=='system'&&matchMedia('(prefers-color-scheme: dark)').matches)h.className='dark';if(s.language=='ar'||!s.language&&/^ar/.test(navigator.language)){h.lang='ar';h.dir='rtl'}}catch(e){}</script>
+<script>try{var s=JSON.parse(localStorage.getItem('tori-save')||'{}'),h=document.documentElement,p=(s.settings||{}).theme||'light';if(p=='dark'||p=='system'&&matchMedia('(prefers-color-scheme: dark)').matches)h.className='dark';var l=localStorage.getItem('tori-lang')||s.language;if(l=='ar'||l!='en'&&/^ar/.test(navigator.language)){h.lang='ar';h.dir='rtl'}}catch(e){}</script>
 </head>
 <body>
-<header id="top" dir="ltr"></header>
+<header id="top" dir="ltr"><a class="logo" href="/"><svg width="34" height="34" viewBox="14 14 72 72" aria-hidden="true"><path d="M41.33,41.33H58.67V58.67H41.33Z" class="lo"/><path d="M37.33,18H41.33V82H37.33ZM18,37.33H82V41.33H18ZM58.67,18H62.67V82H58.67ZM18,58.67H82V62.67H18Z" class="li"/></svg><span class="nmE">Tori Sudoku</span><span class="nmA" dir="rtl">توري سودوكو</span></a></header>
 <main id="view"></main>
 <nav id="tabs"></nav>
-<noscript><p style="padding:2em">The game needs JavaScript. فعّل JavaScript عشان تلعب.</p></noscript>
+<noscript><p style="padding:2em">Enable JavaScript to play. فعّل JavaScript عشان تلعب.</p></noscript>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

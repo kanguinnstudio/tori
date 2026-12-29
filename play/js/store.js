@@ -14,7 +14,7 @@ try { localStorage.setItem(KEY + '-test', '1'); localStorage.removeItem(KEY + '-
 /** another tab's save, folded in; who is signed in follows the stored one unless this tab has just changed it */
 function fold(text) { if (!save.foldIn(text, settings)) return false; if (!mineSession) { const x = JSON.parse(text).session; if (x) save.signIn(x.email, x.access, x.refresh, x.expiresAt, x.userId || ''); else if (save.session()) save.signOut(); } return true; }
 export const tell = () => { for (const f of listeners) f(); };
-export const onWrite = f => writers.add(f);
+export const onWrite = f => { writers.add(f); return () => writers.delete(f); };
 export function setSession(x) { mineSession = true; if (x) save.signIn(x.email, x.access, x.refresh, x.expiresAt, x.userId); else save.signOut(); write(); }
 /** take in what another tab wrote; true when there was something */
 export function pull() {
@@ -27,8 +27,10 @@ export function write() {
   clearTimeout(timer); timer = 0;
   const now = read(); if (now !== null && now !== last) fold(now);
   const text = save.json();
-  if (text !== now) try { localStorage.setItem(KEY, text); blocked = false; } catch { blocked = true; }
-  last = text; settings = mineSession = false; for (const f of writers) f();
+  let kept = true; if (text !== now) try { localStorage.setItem(KEY, text); blocked = false; } catch { blocked = true; kept = false; }
+  // nothing was stored (the storage is full): what is there is still the old save, so it is no news, and this tab's own
+  // settings stay its own until a write goes through
+  if (kept) { last = text; settings = mineSession = false; } else last = now; for (const f of writers) f();
 }
 /** write in a moment: many quick moves are one write */
 export function soon() { if (!timer) timer = setTimeout(write, 300); }
@@ -50,4 +52,11 @@ export const month = ym => file(`data/daily/${ym}.json`, x => save.addDays(x));
 /** everything needed to open [id] */
 export async function need(id) { if (save.has(id)) return true; await (/^\d/.test(id) ? month(id.slice(0, 7)) : file('data/library.json', x => save.addLibrary(x))); return save.has(id); }
 /** tomorrow's puzzles, so midnight and a lost connection don't matter */
-export function ahead(day) { const d = new Date(day + 'T12:00:00'); d.setDate(d.getDate() + 3); const m = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; month(m).catch(() => { }); }
+export function ahead(day) { month(monthAhead(day)).catch(() => { }); }
+const monthAhead = day => { const d = new Date(day + 'T12:00:00'); d.setDate(d.getDate() + 3); const m = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; return m; };
+/** this month's puzzles and the next one's kept for a day without a connection (sw.js answers from the same cache). Asked for
+   once the helper is ready: on the first visit it wasn't there yet when the page fetched them */
+export async function shelve(day) {
+  const next = new Date(+day.slice(0, 4), +day.slice(5, 7), 1), m = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}`, c = await caches.open('tori-data');
+  for (const x of [day.slice(0, 7), m]) { const u = new URL(`../data/daily/${x}.json`, import.meta.url).href; if (!await c.match(u)) await c.add(u).catch(() => { }); }
+}

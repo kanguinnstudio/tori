@@ -1,5 +1,5 @@
 /* Every word on screen, English and Arabic. The app's approved words (Android tr("…", "…")) are used wherever they exist;
-   the ones written for the website are listed in docs/web/new-words.json and wait for GPT. Western digits everywhere. */
+   the ones written for the website are listed in docs/web/new-words.json, approved by GPT. Western digits everywhere. */
 const W = {
   // app
   today: ['Today', 'اليوم'], library: ['Library', 'المكتبة'], you: ['You', 'أنت'], settings: ['Settings', 'الإعدادات'],
@@ -49,19 +49,19 @@ const W = {
   callYou: ['What should Tori call you?', 'وش يناديك توري؟'], promise: ['No ads, ever. Every puzzle and every hint is free.', 'بدون إعلانات أبداً. كل الألغاز والتلميحات مجانية.'],
   hiMorning: ['Morning, {n}.', 'صباح الخير يا {n}.'], hiAfternoon: ['Afternoon, {n}.', 'مساء الخير يا {n}.'], hiEvening: ['Evening, {n}.', 'مساء الخير يا {n}.'], hiLate: ['Late one, {n}?', 'سهران يا {n}؟'],
   // written for the website (docs/web/new-words.json)
-  redo: ['Redo', 'إعادة'], keys: ['Keyboard keys', 'أزرار الكيبورد'], language: ['Language', 'اللغة'], other: ['العربية', 'English'], back: ['Back', 'رجوع'], pages: ['Pages', 'الصفحات'], home: ['Tori Sudoku, the website', 'موقع توري سودوكو'], onPhone: ['Tori is on Android too.', 'توري موجود بعد على أندرويد.'],
-  expertOn: ['Expert mode is on.', 'وضع الخبير شغّال.'], turnOff: ['Turn off', 'طفّها'],
-  saved: ['No account needed. Your progress is saved on this device.', 'ما تحتاج حساب. تقدّمك ينحفظ على نفس الجهاز.'], noSave: ['This browser won’t let us save. Your progress goes when you close the page.', 'المتصفح ما يسمح بالحفظ. إذا سكّرت الصفحة يروح تقدّمك.'],
-  noPuzzle: ['We couldn’t get this puzzle. Check your connection and try again.', 'ما قدرنا نجيب اللغز. تأكد من الاتصال وجرّب مرة ثانية.'], again: ['Try again', 'جرّب مرة ثانية'],
+  redo: ['Redo', 'إعادة'], keys: ['Keyboard shortcuts', 'اختصارات الكيبورد'], language: ['Language', 'اللغة'], other: ['العربية', 'English'], back: ['Back', 'رجوع'], pages: ['Game pages', 'صفحات اللعبة'], home: ['Tori Sudoku website', 'موقع توري سودوكو'], onPhone: ['Tori is on Android too.', 'توري على أندرويد بعد.'],
+  expertOn: ['Expert mode is on.', 'وضع الخبير شغّال.'], turnOff: ['Turn off', 'طفّه'],
+  saved: ['No account needed. Your progress is saved on this device.', 'ما تحتاج حساب. تقدّمك ينحفظ على نفس الجهاز.'], noSave: ['This browser blocks saving. You’ll lose your progress if you close this page.', 'المتصفح يمنع الحفظ. إذا سكّرت الصفحة، يروح تقدّمك.'],
+  noPuzzle: ['We couldn’t load the puzzle. Check your connection and try again.', 'ما قدرنا نحمّل اللغز. تأكّد من اتصالك وجرّب مرة ثانية.'], again: ['Try again', 'جرّب مرة ثانية'],
   sync: ['Start on mobile, resume on desktop with Google or Apple sign-in.', 'سجّل دخولك بقوقل أو آبل. ابدأ بالجوال وكمّل على الكمبيوتر.'], syncTitle: ['Play on your computer', 'العب من الكمبيوتر'],
-  readAll: ['Read all the cards', 'اقرأ كل البطاقات'], puzzleOpen: ['Puzzle {n}, open', 'لغز {n}، مفتوح'], puzzleNow: ['Puzzle {n}, next', 'لغز {n}، الجاي'], puzzleDone: ['Puzzle {n}, solved', 'لغز {n}، محلول'], puzzleLocked: ['Puzzle {n}, locked', 'لغز {n}، مقفول'], 
-  copied: ['Copied. Paste it anywhere.', 'انتسخ. الصقه وين ما تبي.'],
-  g_move: ['Move', 'الحركة'], g_write: ['Write', 'الكتابة'], g_tools: ['Tools', 'الأدوات'],
-  k_move: ['Move between cells', 'تنقّل بين الخانات'], k_many: ['Select many cells, or drag', 'اختر أكثر من خانة، أو اسحب'], k_add: ['Add or remove a cell', 'أضف خانة أو شيلها'], k_same: ['Every cell with that digit', 'كل خانات الرقم'], k_all: ['Select all, none', 'اختر الكل، ولا شي'],
-  k_digit: ['Write a digit', 'اكتب رقم'], k_corner: ['Corner mark', 'علامة زاوية'], k_centre: ['Centre mark', 'علامة وسط'], k_colour: ['Colour', 'لون'], k_erase: ['Clear', 'امسح'], k_undo: ['Undo, redo', 'تراجع، إعادة'],
-  k_tools: ['Digit, corner, centre, colour', 'رقم، زاوية، وسط، لون'], k_next: ['Next tool, previous tool', 'الأداة التالية، السابقة'], k_hint: ['Hint, then the next step', 'تلميح، ثم خطوته الجاية'], k_enter: ['The hint’s main button', 'زر التلميح الأساسي'], k_list: ['This list', 'هالقائمة'], k_esc: ['Close', 'سكّر'],
-  dblclick: ['Double click', 'نقرتين'], click: ['click', 'نقرة'], or: ['or', 'أو'], then: ['then', 'ثم'], space: ['Space', 'مسافة'],
-  cellEmpty: ['Row {r}, column {c}, empty', 'الصف {r}، العمود {c}، فاضية'], cellGiven: ['Row {r}, column {c}, {d}, given', 'الصف {r}، العمود {c}، {d}، من اللغز'], cellMine: ['Row {r}, column {c}, {d}', 'الصف {r}، العمود {c}، {d}'], cellNotes: ['notes {n}', 'ملاحظات {n}'], cellWrong: ['marked wrong', 'معلّم غلط'], cellLook: ['Hint: look here', 'تلميح: شوف هنا'],
+  readAll: ['Read all the cards', 'اقرأ كل البطاقات'], puzzleOpen: ['Puzzle {n}, available', 'لغز {n}، مفتوح'], puzzleNow: ['Puzzle {n}, up next', 'اللغز الجاي، رقم {n}'], puzzleDone: ['Puzzle {n}, solved', 'لغز {n}، محلول'], puzzleLocked: ['Puzzle {n}, locked', 'لغز {n}، مقفول'], 
+  copied: ['Copied. Paste it anywhere.', 'تم النسخ. الصقه وين ما تبي.'],
+  g_move: ['Navigation', 'التنقّل'], g_write: ['Input', 'الكتابة'], g_tools: ['Tools', 'الأدوات'],
+  k_move: ['Move between cells', 'تنقّل بين الخانات'], k_many: ['Multi-select or drag', 'تحديد متعدد أو سحب'], k_add: ['Toggle cell selection', 'بدّل تحديد الخانة'], k_same: ['Select all matching cells', 'حدّد خانات نفس الرقم'], k_all: ['Select all or none', 'حدّد الكل أو ألغِه'],
+  k_digit: ['Write a digit', 'اكتب رقم'], k_corner: ['Corner mark', 'علامة زاوية'], k_centre: ['Centre mark', 'علامة وسط'], k_colour: ['Colour', 'لوّن'], k_erase: ['Clear', 'امسح'], k_undo: ['Undo, redo', 'تراجع، إعادة'],
+  k_tools: ['Digit, corner, centre, colour', 'رقم، زاوية، وسط، لون'], k_next: ['Next or previous tool', 'الأداة التالية أو السابقة'], k_hint: ['Hint, then next step', 'تلميح، ثم الخطوة الجاية'], k_enter: ['Main hint button', 'زر التلميح الأساسي'], k_list: ['This list', 'هالقائمة'], k_esc: ['Close', 'سكّر'],
+  dblclick: ['Double-click', 'نقر مرتين'], click: ['click', 'نقرة'], or: ['or', 'أو'], then: ['then', 'ثم'], space: ['Space', 'مسافة'],
+  cellEmpty: ['Row {r}, column {c}, empty', 'الصف {r}، العمود {c}، خانة فاضية'], cellGiven: ['Row {r}, column {c}, {d}, given', 'الصف {r}، العمود {c}، رقم ثابت {d}'], cellMine: ['Row {r}, column {c}, {d}', 'الصف {r}، العمود {c}، {d}'], cellNotes: ['notes {n}', 'ملاحظات {n}'], cellWrong: ['marked as incorrect', 'عليه علامة غلط'], cellLook: ['Hint points to this cell', 'التلميح يشير لهالخانة'],
 };
 const MONTHS = [['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']];
 const DAYS = [['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت']];

@@ -1,4 +1,4 @@
-import { save, prefs, set, flush, onNews } from './store.js';
+import { save, prefs, set, flush, onNews, shelve } from './store.js';
 import { t, setArabic, ar } from './words.js';
 import { icon } from './icons.js';
 import { openPlay } from './play.js';
@@ -7,8 +7,11 @@ import { openSettings } from './settings.js';
 import { openLibrary } from './library.js';
 import { openYou, openAwards } from './you.js';
 import { openHow } from './howto.js';
+import { toTitle } from './parts.js';
 import { returned, sync } from './cloud.js';
 import { count, send } from './counts.js';
+// a frame around what has the focus is for the keyboard: not after a tap, even when the page moves the focus itself
+addEventListener('pointerdown', () => document.documentElement.classList.add('tap'), true); addEventListener('keydown', () => document.documentElement.classList.remove('tap'), true);
 const top = document.getElementById('top'), view = document.getElementById('view'), tabs = document.getElementById('tabs'), night = matchMedia('(prefers-color-scheme: dark)');
 /* #today · #library · #you · #settings · #play/2026-12-29-easy · #easy, #medium, #hard open today's */
 const go = to => { location.hash = to; };
@@ -33,19 +36,22 @@ function frame() {
   tabs.innerHTML = nav; document.title = (at.startsWith('play') ? t('play') : t({ awards: 'awards', library: 'library', you: 'you', settings: 'settings' }[at] || (at.startsWith('how') ? 'howToTitle' : 'today'))) + ' · Tori Sudoku';
 }
 function route(again) {
-  let to = decodeURIComponent(location.hash.slice(1)) || 'today'; const day = save.today();
+  let to = 'today'; try { to = decodeURIComponent(location.hash.slice(1)) || to; } catch { } const day = save.today();
   if (/^(easy|medium|hard)$/.test(to)) to = `play/${day}-${to}`; if (!/^(today|library|you|awards|settings|how(\/\d)?|play\/[\w-]+)$/.test(to)) to = 'today';
   // a daily opens on its day or after it, never before (the phones' rule)
   if (/^play\/\d/.test(to) && to.slice(5, 15) > day) to = 'today';
-  if (to === at && !again && !to.startsWith('how')) return; close?.(); flush(); const y = again ? scrollY : 0; at = to; const play = to.startsWith('play/'); document.body.classList.toggle('playing', play); document.body.classList.toggle('reading', to.startsWith('how')); frame(); const host = document.createElement('div'); view.replaceChildren(host); // each page its own box, so one that is still loading can't touch the next
-  if (play) { let gone = false, end = null; close = () => { gone = true; end?.(); }; openPlay(host, to.slice(5), go).then(f => { end = f; if (gone) f(); }); }
+  // a Library puzzle that isn't open yet sends him to the Library, where he sees what opens it
+  const lb = /^play\/lib-(.+)-(\d+)$/.exec(to); if (lb) { const s = JSON.parse(save.libraryJson()).paths.find(p => p.id === lb[1])?.lessons[lb[2] - 1]; if (!s || s === 'locked') { to = 'library'; history.replaceState(null, '', '#library'); } }
+  const moved = at && !again; if (to === at && !again && !to.startsWith('how')) return; close?.(); flush(); const y = again ? scrollY : 0; at = to; const play = to.startsWith('play/'); document.body.classList.toggle('playing', play); document.body.classList.toggle('reading', to.startsWith('how')); frame(); const host = document.createElement('div'); view.replaceChildren(host); // each page its own box, so one that is still loading can't touch the next
+  if (play) { let gone = false, end = null; close = () => { gone = true; end?.(); }; openPlay(host, to.slice(5), go).then(f => { end = f; if (gone) return f(); if (moved && !host.contains(document.activeElement)) toTitle(host); }); }
   else if (to === 'today') close = openToday(host, go); else if (to === 'settings') close = openSettings(host, go, look);
   else if (to === 'library') close = openLibrary(host, go); else if (to === 'you') close = openYou(host, go); else if (to === 'awards') close = openAwards(host, go); else close = openHow(host, go, +(to.split('/')[1] || 0));
-  scrollTo(0, y);
+  if (moved && !play) toTitle(host); scrollTo(0, y);
 }
 night.addEventListener('change', () => { look(); if (at.startsWith('play')) dispatchEvent(new Event('resize')); }); addEventListener('hashchange', () => route()); onNews(() => { const l = document.documentElement.lang; look(); if (l !== document.documentElement.lang) route(true); });
-look(); await Promise.race([Promise.all(['500 20px Onest', '700 20px Onest'].map(f => document.fonts.load(f, '0123456789'))), new Promise(r => setTimeout(r, 1200))]);
+look(); if (/play|easy|medium|hard|how/.test(location.hash)) await Promise.race(// the board draws its digits on a canvas, so it waits for them
+  [Promise.all(['500 20px Onest', '700 20px Onest'].map(f => document.fonts.load(f, '0123456789'))), new Promise(r => setTimeout(r, 1200))]);
 const back = returned(); route(); document.documentElement.classList.add('up');
 back.then(b => { if (b) route(true); else sync(); }); count('open'); send();
 // opens again without a connection after the first visit; its reach is /play/ only (sw.js)
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) navigator.serviceWorker.register(new URL('../sw.js', import.meta.url), { scope: new URL('../', import.meta.url).pathname }).catch(() => { });
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || new URLSearchParams(location.search).has('sw'))) navigator.serviceWorker.register(new URL('../sw.js', import.meta.url), { scope: new URL('../', import.meta.url).pathname }).then(() => navigator.serviceWorker.ready).then(() => shelve(save.today())).catch(() => { });

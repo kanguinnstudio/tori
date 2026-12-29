@@ -4,7 +4,7 @@ import { save, write, need, onNews } from './store.js';
 import { t, ar, two, esc } from './words.js';
 import { icon } from './icons.js';
 import { Bird } from './bird.js';
-import { ask, sendText, mini } from './parts.js';
+import { ask, sendText, mini, redraw } from './parts.js';
 import { again } from './play.js';
 export function openLibrary(root, go) {
   let bird, alive = true, L;
@@ -33,6 +33,6 @@ export function openLibrary(root, go) {
     if (e.target.closest('.sn')) return sendText(save.progressText(ar));
     if (e.target.closest('.op') && await ask(t('openTitle'), t('openSub'), t('openAll'), t('climb'))) { save.openAll(); write(); if (alive) draw(); }
   };
-  const off = onNews(draw); let w = innerWidth >= 900; const rs = () => { if ((innerWidth >= 900) !== w) { w = !w; draw(); } }; addEventListener('resize', rs); draw();
+  const off = onNews(() => redraw(root, draw)); let w = innerWidth >= 900; const rs = () => { if ((innerWidth >= 900) !== w) { w = !w; draw(); } }; addEventListener('resize', rs); draw();
   return () => { alive = false; off(); removeEventListener('resize', rs); bird?.gone(); root.onclick = null; };
 }

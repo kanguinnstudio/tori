@@ -4,7 +4,7 @@ import { save, onNews } from './store.js';
 import { t, ar, two, esc, dateLong, LETTERS, monthName } from './words.js';
 import { icon } from './icons.js';
 import { Bird } from './bird.js';
-import { dayMark, box } from './parts.js';
+import { dayMark, box, redraw } from './parts.js';
 const G = { cal: 'cal', sun: 'sun', shield: 'shield', spark: 'spark', grid: 'grid', wing: 'wing', stack: 'stack', bolt: 'bolt', sunrise: 'sunrise', moon: 'moon', feather: 'feather' };
 const tile = a => `<li><button class="aw1${a.earned ? ' got' : ''}" data-aw="${a.id}"><i>${icon(a.hidden ? 'lock' : G[a.glyph] || 'spark', 28)}</i><span>${a.hidden ? '?' : esc(two(a))}</span>${!a.earned && !a.hidden && a.goal > 1 ? `<small>${a.progress}/${a.goal}</small>` : ''}</button></li>`;
 function award(a) { if (a.hidden) return; box(`<div class="aws"><i class="${a.earned ? 'got' : ''}">${icon(G[a.glyph] || 'spark', 44)}</i><h2>${esc(two(a))}</h2><p>${esc(ar ? a.howAr : a.howEn)}</p><small>${esc(ar ? a.tierAr : a.tierEn)}${a.earned ? ' · ' + dateLong(new Date(a.at).toLocaleDateString('sv')) : a.goal > 1 ? ` · ${a.progress}/${a.goal}` : ''}</small></div>`); }
@@ -37,7 +37,7 @@ ${S.awards ? `<section class="awz"><header>${icon('trophy', 22)}<h2>${t('awards'
     if (m) { ym = save.monthAdd(ym, +m.dataset.m); const k = m.dataset.m; root.querySelector('.cb').innerHTML = cal(); (root.querySelector(`[data-m="${k}"]:not(:disabled)`) || root.querySelector('[data-m]:not(:disabled)'))?.focus(); }
     if (d) day(d.dataset.day); if (a) award(flat().find(x => x.id === a.dataset.aw));
   };
-  const off = onNews(draw); draw(); void go;
+  const off = onNews(() => redraw(root, draw)); draw(); void go;
   return () => { off(); bird?.gone(); root.onclick = null; };
 }
 export function openAwards(root) {

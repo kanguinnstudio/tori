@@ -76,7 +76,8 @@ export class Board {
         this.word(n, a, b, small, hot ? 700 : 500, hot ? (v.hinting ? p.ink : p.accText) : strong ? p.ink : p.note);
         if (cut) { x.strokeStyle = p.accText; x.lineWidth = Math.max(2 * dp, s * .045); x.lineCap = 'butt'; x.beginPath(); x.moveTo(a - s * .08, b + s * .065); x.lineTo(a + s * .08, b - s * .065); x.stroke(); }
       }
-      if (cm) { let k = 0; for (let n = 1; n < 10; n++) if (has(cm, n)) { const [a, b] = CORNER[k++]; this.word(n, X(i) + s * a, Y(i) + s * b, mark, 500, strong ? p.ink : p.note); } }
+      // corner marks belong to expert mode, as in the app: outside it the notes have the cell to themselves
+      if (cm && expert) { let k = 0; for (let n = 1; n < 10; n++) if (has(cm, n)) { const [a, b] = CORNER[k++]; this.word(n, X(i) + s * a, Y(i) + s * b, mark, 500, strong ? p.ink : p.note); } }
       if (expert && v.struck[i]) this.strikes(v, i, X(i), Y(i), p, mark);
     }
     const ring = Math.max(1.5 * dp, s * .03), edge = thin / 2 + s * EDGE;
